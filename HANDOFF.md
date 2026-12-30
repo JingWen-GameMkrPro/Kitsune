@@ -1,20 +1,20 @@
-# ColorGrade 開發交接文件（Antigravity / 跨筆電遷移）
+# Kitsune 開發交接文件（原名 ColorGrade｜Antigravity / 跨筆電遷移）
 
-> 最後更新：2026-12-20｜目前版本：**`v0.1.6`**
+> 最後更新：2026-12-30｜目前版本：**`v0.1.7`**
 
 ---
 
 ## 1. 專案現況總覽
 
 * **技術棧**：`.NET 8 (C# WPF)` 純 Windows 原生桌面執行檔 + `Direct3D 11 (Vortice.Direct3D11 3.6.2)` + 原生 HLSL（Windows 內建 `d3dcompiler_47.dll`，`ps_5_0` / `vs_5_0`）。
-* **方案結構（`ColorGrade.sln`）**：
-  * `src/ColorGrade.Core/`：D3D11 渲染引擎、HLSL `@feature` JSON 解析、`cbuffer` 16-byte 打包器、共通函式庫注入、Hot-Reload 倉儲、WIC 影像 I/O、色彩分析引擎（直方圖／波形／RGB Parade／向量示波器／統計）。
-  * `src/ColorGrade.App/`：Antigravity 深色毛玻璃 WPF 介面（編譯產物為 `ColorGrade.exe`）。
-  * `tests/ColorGrade.Core.Tests/`：xUnit 單元測試與真實 D3D11 GPU 整合測試（目前 **33 / 33 通過**）。
+* **方案結構（`Kitsune.sln`）**：
+  * `src/Kitsune.Core/`：D3D11 渲染引擎、HLSL `@feature` JSON 解析、`cbuffer` 16-byte 打包器、共通函式庫注入、Hot-Reload 倉儲、WIC 影像 I/O、色彩分析引擎（直方圖／波形／RGB Parade／向量示波器／統計）。
+  * `src/Kitsune.App/`：Antigravity 深色毛玻璃 WPF 介面（編譯產物為 `Kitsune.exe`）。
+  * `tests/Kitsune.Core.Tests/`：xUnit 單元測試與真實 D3D11 GPU 整合測試（目前 **33 / 33 通過**）。
 * **規格與參考圖**：
   * `ToolDesc.md`（Single Source of Truth，所有調整與確認架構紀錄於此）
   * `image-1.png`（最新五區塊排版參考：`工具列`｜`讀取影像區塊`｜`色彩分析區塊`｜`Feature區塊`｜`資訊列`）
-  * `Directory.Build.props`（唯一版本號來源，目前 `0.1.6`）
+  * `Directory.Build.props`（唯一版本號來源，目前 `0.1.7`）
 
 ---
 
@@ -23,7 +23,7 @@
 1. **版本管理與文件同步**：
    * 每次功能更新或修正皆自動遞增 `Directory.Build.props` 內的 `<Version>`（各 `.csproj` 不重複寫 `<Version>`）。
    * 每個對話變更整理為**一個 Git commit**。
-   * 每次變更皆須同步更新 Notion 開發紀錄頁面（[【Proj.】ColorGrade](https://app.notion.com/p/446b9e0d4f1180558804fe119f67625e)），包含**變更內容**、**設計思路**與**注意重點**。
+   * 每次變更皆須同步更新 Notion 開發紀錄頁面（[【Proj.】Kitsune](https://app.notion.com/p/446b9e0d4f1180558804fe119f67625e)），包含**變更內容**、**設計思路**與**注意重點**。
 2. **HLSL 介面原則（重要）**：
    * **絕不自動改寫使用者的 `Process(float2 uv)` 程式碼**。
    * 卡片切換輸入來源（`上一層` ↔ `原始圖`）時，僅更新 `@feature` JSON 區塊內的 `"inputSource": "previous" | "original"`。
@@ -64,24 +64,24 @@
 
 ### 指令
 ```powershell
-git clone https://github.com/JingWen-GameMkrPro/ColorGrade.git
-cd ColorGrade
+git clone https://github.com/JingWen-GameMkrPro/Kitsune.git
+cd Kitsune
 
 # 還原 NuGet 套件
-dotnet restore ColorGrade.sln
+dotnet restore Kitsune.sln
 
 # 建置（Release）
-dotnet build ColorGrade.sln --no-restore -c Release
+dotnet build Kitsune.sln --no-restore -c Release
 
 # 在 Antigravity Windows 沙盒環境建置建議加上：
-dotnet build ColorGrade.sln --no-restore -c Debug -m:1 /p:UseSharedCompilation=false
+dotnet build Kitsune.sln --no-restore -c Debug -m:1 /p:UseSharedCompilation=false
 
 # 執行單元與 D3D11 GPU 測試
-dotnet test tests/ColorGrade.Core.Tests/ColorGrade.Core.Tests.csproj --no-build -c Debug --verbosity normal
+dotnet test tests/Kitsune.Core.Tests/Kitsune.Core.Tests.csproj --no-build -c Debug --verbosity normal
 
 # 啟動工具（擇一）
-dotnet run --project src/ColorGrade.App/ColorGrade.App.csproj
-# 或直接執行：src\ColorGrade.App\bin\Release\net8.0-windows\ColorGrade.exe
+dotnet run --project src/Kitsune.App/Kitsune.App.csproj
+# 或直接執行：src\Kitsune.App\bin\Release\net8.0-windows\Kitsune.exe
 ```
 
 ---
@@ -89,7 +89,7 @@ dotnet run --project src/ColorGrade.App/ColorGrade.App.csproj
 ## 5. 未納入 Git 的本地設定提醒
 
 * 個人主題色調、按鈕配色與外部編輯器清單儲存於：
-  `%LocalAppData%\ColorGrade\settings.json`
+  `%LocalAppData%\Kitsune\settings.json`
 * 此檔案不在 Git Repo 內；若想保留原本設定，可手動複製到新筆電相同路徑，或在工具列「配色」與外部編輯器視窗重新挑選。
 
 ---
@@ -98,7 +98,7 @@ dotnet run --project src/ColorGrade.App/ColorGrade.App.csproj
 
 在新筆電開啟此 Repo 後，可直接貼上以下內容給 Antigravity：
 
-> 請先閱讀 `ToolDesc.md` 與 `HANDOFF.md` 掌握目前 ColorGrade v0.1.6 的架構與規範（注意：單一版本來源在 `Directory.Build.props`、不修改使用者 `Process(uv)` 程式碼、每次對話一個 commit），確認完畢後等我指示下一步調整。
+> 請先閱讀 `ToolDesc.md` 與 `HANDOFF.md` 掌握目前 Kitsune v0.1.7 的架構與規範（注意：單一版本來源在 `Directory.Build.props`、不修改使用者 `Process(uv)` 程式碼、每次對話一個 commit、每次變更同步更新 Notion 頁面），確認完畢後等我指示下一步調整。
 
 ### 後續可選擴充方向
 * **高位元輸入支援**：升級 `ImageFileService` 與 `D3D11PipelineEngine.SetSourceImage` 以保留 16-bit PNG / TIFF 或 EXR 浮點輸入精度（避免大拉曝光時產生色階斷層）。

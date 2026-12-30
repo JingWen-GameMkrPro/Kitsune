@@ -1,5 +1,5 @@
 // ============================================================================
-// ColorGrade 共通 HLSL 函式庫 (Features/Common/ColorMath.hlsl)
+// Kitsune 共通 HLSL 函式庫 (Features/Common/ColorMath.hlsl)
 // ----------------------------------------------------------------------------
 // 放置於 Features/Common/ 內的所有 *.hlsl / *.hlsli 檔案會自動注入至每個 Feature，
 // 你可以直接在任意 Feature 的 Process(float2 uv) 中呼叫這裡定義的函式（不需 #include），
