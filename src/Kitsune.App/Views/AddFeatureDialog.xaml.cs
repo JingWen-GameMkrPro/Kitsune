@@ -18,7 +18,7 @@ public partial class AddFeatureDialog : Window
     public AddFeatureDialog(FeatureRepository repository)
     {
         InitializeComponent();
-        WindowBackdropHelper.ApplyDarkGlassFrame(this);
+        WindowBackdropHelper.ApplyDarkGlassFrame(this, isDialog: true);
         _repository = repository;
         LoadLists();
     }
@@ -104,6 +104,7 @@ public partial class AddFeatureDialog : Window
         public FeatureMetadata Metadata => Definition.Metadata;
         public string FileName => Definition.FileName;
         public bool HasCompileError => !string.IsNullOrWhiteSpace(Definition.CompileError);
+        public string StatusLabel => HasCompileError ? "ERROR" : "READY";
 
         public FeatureItemDisplay(FeatureDefinition definition)
         {

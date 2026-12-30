@@ -11,11 +11,14 @@ public sealed class SavedEditorEntry
 
 public sealed class AppSettings
 {
-    public string ThemeToneId { get; set; } = "obsidian";
-    public string CustomBaseHex { get; set; } = "#0C1120";
-    public string ButtonAccentId { get; set; } = "aurora";
-    public string CustomButtonStartHex { get; set; } = "#38BDF8";
-    public string CustomButtonEndHex { get; set; } = "#8B5CF6";
+    public const int CurrentThemeSchemaVersion = 2;
+
+    public int ThemeSchemaVersion { get; set; } = CurrentThemeSchemaVersion;
+    public string ThemeToneId { get; set; } = "swiss";
+    public string CustomBaseHex { get; set; } = "#0A0A0A";
+    public string ButtonAccentId { get; set; } = "monochrome";
+    public string CustomButtonStartHex { get; set; } = "#FAFAFA";
+    public string CustomButtonEndHex { get; set; } = "#FAFAFA";
     public string? LastExternalEditorPath { get; set; }
     public List<SavedEditorEntry> CustomExternalEditors { get; set; } = new();
 }
@@ -42,8 +45,25 @@ public static class AppSettingsService
                 return new AppSettings();
             }
 
-            var json = File.ReadAllText(SettingsFilePath);
-            return JsonSerializer.Deserialize<AppSettings>(json, JsonOptions) ?? new AppSettings();
+            using var doc = JsonDocument.Parse(File.ReadAllText(SettingsFilePath));
+            bool hasSchema = doc.RootElement.TryGetProperty(nameof(AppSettings.ThemeSchemaVersion), out var schemaProp)
+                             && schemaProp.TryGetInt32(out int ver)
+                             && ver >= AppSettings.CurrentThemeSchemaVersion;
+
+            var settings = JsonSerializer.Deserialize<AppSettings>(doc.RootElement.GetRawText(), JsonOptions) ?? new AppSettings();
+            if (!hasSchema)
+            {
+                // Migrate legacy v0.1.0–v0.1.7 glass/gradient theme settings to v0.1.8 Swiss Editorial Dark Monochrome.
+                settings.ThemeSchemaVersion = AppSettings.CurrentThemeSchemaVersion;
+                settings.ThemeToneId = "swiss";
+                settings.CustomBaseHex = "#0A0A0A";
+                settings.ButtonAccentId = "monochrome";
+                settings.CustomButtonStartHex = "#FAFAFA";
+                settings.CustomButtonEndHex = "#FAFAFA";
+                Save(settings);
+            }
+
+            return settings;
         }
         catch
         {
@@ -55,6 +75,7 @@ public static class AppSettingsService
     {
         try
         {
+            settings.ThemeSchemaVersion = AppSettings.CurrentThemeSchemaVersion;
             var dir = Path.GetDirectoryName(SettingsFilePath);
             if (!string.IsNullOrEmpty(dir))
             {

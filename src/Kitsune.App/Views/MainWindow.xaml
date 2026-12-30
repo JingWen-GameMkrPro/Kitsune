@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:helpers="clr-namespace:Kitsune.App.Helpers"
+        xmlns:controls="clr-namespace:Kitsune.App.Controls"
         Title="{Binding WindowTitle}"
         Width="1520"
         Height="860"
@@ -10,15 +11,19 @@
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource WindowBackgroundBrush}"
         Foreground="{StaticResource TextPrimaryBrush}"
-        FontFamily="{StaticResource AppFontFamily}">
+        FontFamily="{StaticResource AppFontFamily}"
+        Typography.NumeralAlignment="Tabular"
+        Typography.NumeralStyle="Lining"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
 
     <Window.Resources>
         <helpers:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
         <helpers:CategoryBadgeBrushConverter x:Key="CategoryBrush" />
 
-        <!-- Parameter Template (with direct numeric / Hex editing) -->
+        <!-- Parameter Template (0px Radius, Tabular Numerals, Monochrome Editorial Hierarchy) -->
         <DataTemplate x:Key="FeatureParamTemplate">
-            <StackPanel Margin="0,5,0,3">
+            <StackPanel Margin="0,6,0,4">
                 <!-- FLOAT -->
                 <Grid Visibility="{Binding IsFloat, Converter={StaticResource BoolToVis}}">
                     <Grid.RowDefinitions>
@@ -33,14 +38,14 @@
                                 ToolTip="重設為預設值">
                             <Path Data="{StaticResource IconReset}"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeThickness="1.6"
                                   Width="10" Height="10" Stretch="Uniform" />
                         </Button>
                         <TextBlock DockPanel.Dock="Right"
                                    Text="{Binding Unit}"
                                    FontFamily="{StaticResource MonoFontFamily}"
                                    FontSize="10.5"
-                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Foreground="{StaticResource TextCaptionBrush}"
                                    VerticalAlignment="Center"
                                    Margin="4,0,4,0"
                                    Visibility="{Binding HasUnit, Converter={StaticResource BoolToVis}}" />
@@ -50,7 +55,7 @@
                                  Padding="5,1.5"
                                  FontSize="11"
                                  TextAlignment="Right"
-                                 Foreground="{DynamicResource AccentCyanBrush}"
+                                 Foreground="{StaticResource TextPrimaryBrush}"
                                  VerticalAlignment="Center"
                                  Margin="6,0,2,0"
                                  ToolTip="直接輸入數值，按 Enter 套用 / Esc 取消"
@@ -87,14 +92,14 @@
                                 ToolTip="重設為預設值">
                             <Path Data="{StaticResource IconReset}"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeThickness="1.6"
                                   Width="10" Height="10" Stretch="Uniform" />
                         </Button>
                         <TextBlock DockPanel.Dock="Right"
                                    Text="{Binding Unit}"
                                    FontFamily="{StaticResource MonoFontFamily}"
                                    FontSize="10.5"
-                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Foreground="{StaticResource TextCaptionBrush}"
                                    VerticalAlignment="Center"
                                    Margin="4,0,4,0"
                                    Visibility="{Binding HasUnit, Converter={StaticResource BoolToVis}}" />
@@ -104,7 +109,7 @@
                                  Padding="5,1.5"
                                  FontSize="11"
                                  TextAlignment="Right"
-                                 Foreground="{DynamicResource AccentCyanBrush}"
+                                 Foreground="{StaticResource TextPrimaryBrush}"
                                  VerticalAlignment="Center"
                                  Margin="6,0,2,0"
                                  ToolTip="直接輸入整數，按 Enter 套用 / Esc 取消"
@@ -138,7 +143,7 @@
                                VerticalAlignment="Center" />
                 </DockPanel>
 
-                <!-- COLOR (Editable Hex + R/G/B 0..1 sliders & numeric inputs) -->
+                <!-- COLOR (Editable Hex + R/G/B 0..1 sliders & tabular numeric inputs) -->
                 <StackPanel Visibility="{Binding IsColor, Converter={StaticResource BoolToVis}}">
                     <DockPanel Margin="0,0,0,4">
                         <Button DockPanel.Dock="Right"
@@ -148,7 +153,7 @@
                                 ToolTip="重設為預設值">
                             <Path Data="{StaticResource IconReset}"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeThickness="1.6"
                                   Width="10" Height="10" Stretch="Uniform" />
                         </Button>
                         <TextBox DockPanel.Dock="Right"
@@ -165,9 +170,9 @@
                                  GotKeyboardFocus="OnParamTextBoxGotFocus" />
                         <Border DockPanel.Dock="Right"
                                 Width="18" Height="16"
-                                CornerRadius="4"
+                                CornerRadius="0"
                                 Background="{Binding ColorPreviewBrush}"
-                                BorderBrush="#44FFFFFF"
+                                BorderBrush="{StaticResource BorderStandardBrush}"
                                 BorderThickness="1"
                                 VerticalAlignment="Center" />
                         <TextBlock Text="{Binding Label}"
@@ -175,26 +180,26 @@
                                    Foreground="{StaticResource TextSecondaryBrush}"
                                    VerticalAlignment="Center" />
                     </DockPanel>
-                    <Grid Margin="0,0,0,1">
+                    <Grid Margin="0,0,0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="15" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="50" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="R" FontSize="10" Foreground="#FB7185" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="R" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="0" Maximum="1" SmallChange="0.01" Margin="0,0,6,0"
                                 Value="{Binding VecX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
                                  Text="{Binding VecXText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                  PreviewKeyDown="OnParamTextBoxKeyDown" GotKeyboardFocus="OnParamTextBoxGotFocus" />
                     </Grid>
-                    <Grid Margin="0,0,0,1">
+                    <Grid Margin="0,0,0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="15" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="50" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="G" FontSize="10" Foreground="#34D399" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="G" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="0" Maximum="1" SmallChange="0.01" Margin="0,0,6,0"
                                 Value="{Binding VecY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
@@ -207,7 +212,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="50" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="B" FontSize="10" Foreground="#38BDF8" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="B" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="0" Maximum="1" SmallChange="0.01" Margin="0,0,6,0"
                                 Value="{Binding VecZ, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
@@ -226,18 +231,18 @@
                                 ToolTip="重設為預設值">
                             <Path Data="{StaticResource IconReset}"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeThickness="1.6"
                                   Width="10" Height="10" Stretch="Uniform" />
                         </Button>
                         <TextBlock Text="{Binding Label}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
                     </DockPanel>
-                    <Grid Margin="0,0,0,1">
+                    <Grid Margin="0,0,0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="15" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="54" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="X" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="X" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="{Binding Min}" Maximum="{Binding Max}" SmallChange="{Binding Step}" Margin="0,0,6,0"
                                 Value="{Binding VecX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
@@ -250,7 +255,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="54" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="Y" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="Y" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="{Binding Min}" Maximum="{Binding Max}" SmallChange="{Binding Step}" Margin="0,0,6,0"
                                 Value="{Binding VecY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
@@ -269,31 +274,31 @@
                                 ToolTip="重設為預設值">
                             <Path Data="{StaticResource IconReset}"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                  StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeThickness="1.6"
                                   Width="10" Height="10" Stretch="Uniform" />
                         </Button>
                         <TextBlock Text="{Binding Label}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
                     </DockPanel>
-                    <Grid Margin="0,0,0,1">
+                    <Grid Margin="0,0,0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="15" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="54" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="X" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="X" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="{Binding Min}" Maximum="{Binding Max}" SmallChange="{Binding Step}" Margin="0,0,6,0"
                                 Value="{Binding VecX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
                                  Text="{Binding VecXText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                  PreviewKeyDown="OnParamTextBoxKeyDown" GotKeyboardFocus="OnParamTextBoxGotFocus" />
                     </Grid>
-                    <Grid Margin="0,0,0,1">
+                    <Grid Margin="0,0,0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="15" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="54" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="Y" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="Y" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="{Binding Min}" Maximum="{Binding Max}" SmallChange="{Binding Step}" Margin="0,0,6,0"
                                 Value="{Binding VecY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
@@ -306,7 +311,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="54" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="Z" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="Z" FontFamily="{StaticResource MonoFontFamily}" FontSize="10" Foreground="{StaticResource TextCaptionBrush}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" Style="{StaticResource AntigravitySliderStyle}" Minimum="{Binding Min}" Maximum="{Binding Max}" SmallChange="{Binding Step}" Margin="0,0,6,0"
                                 Value="{Binding VecZ, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBox Grid.Column="2" Style="{StaticResource GlassTextBoxStyle}" Padding="4,1" FontSize="10.5" TextAlignment="Right" VerticalAlignment="Center"
@@ -318,721 +323,773 @@
         </DataTemplate>
     </Window.Resources>
 
-    <!-- Root Background Layer with Subtle Ambient Glows -->
-    <Grid>
-        <Rectangle Fill="{DynamicResource AmbientGlowTopLeft}" IsHitTestVisible="False" />
-        <Rectangle Fill="{DynamicResource AmbientGlowBottomRight}" IsHitTestVisible="False" />
+    <!-- Strictly matches image-1.png 5-region layout in Swiss Editorial Dark Monochrome -->
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="32" />
+        </Grid.RowDefinitions>
 
-        <!-- Strictly matches image.png 4-region layout -->
-        <Grid Margin="10">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="54" />
-                <RowDefinition Height="8" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="8" />
-                <RowDefinition Height="32" />
-            </Grid.RowDefinitions>
-
-            <!-- =========================================================
-                 REGION 1: TOP TOOLBAR (工具列)
-                 ========================================================= -->
-            <Border Grid.Row="0"
-                    Background="{DynamicResource GlassPanelBrush}"
-                    BorderBrush="{StaticResource GlassBorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="12"
-                    Padding="12,0"
-                    Effect="{StaticResource PanelShadow}">
-                <DockPanel VerticalAlignment="Center">
-                    <!-- Left: Brand Badge + Primary File I/O -->
-                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                        <!-- App Badge -->
-                        <Border Width="28" Height="28" CornerRadius="8"
-                                Background="{DynamicResource PrimaryGradientBrush}"
-                                Effect="{DynamicResource AccentGlow}"
-                                Margin="0,0,10,0">
-                            <Path Data="{StaticResource IconSparkles}"
-                                  Fill="White" Width="15" Height="15" Stretch="Uniform"
-                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <TextBlock Text="Kitsune"
-                                   FontSize="15"
-                                   FontWeight="SemiBold"
-                                   VerticalAlignment="Center"
-                                   Margin="0,0,16,0" />
-
-                        <Rectangle Width="1" Height="22" Fill="#20FFFFFF" Margin="0,0,14,0" />
-
-                        <!-- Open Image -->
-                        <Button Style="{StaticResource GradientButtonStyle}"
-                                Command="{Binding OpenImageCommand}"
-                                Margin="0,0,8,0"
-                                ToolTip="讀取影像 (Ctrl+O)">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Data="{StaticResource IconOpen}"
-                                      Fill="White" Width="13.5" Height="13.5" Stretch="Uniform"
-                                      Margin="0,0,7,0" VerticalAlignment="Center" />
-                                <TextBlock Text="讀取影像" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-
-                        <!-- Save Image -->
-                        <Button Style="{StaticResource GlassButtonStyle}"
-                                Command="{Binding SaveImageCommand}"
-                                Margin="0,0,8,0"
-                                ToolTip="保存影像並覆寫原檔 (Ctrl+S)">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Data="{StaticResource IconSave}"
-                                      Fill="{StaticResource TextPrimaryBrush}" Width="13" Height="13" Stretch="Uniform"
-                                      Margin="0,0,7,0" VerticalAlignment="Center" />
-                                <TextBlock Text="保存影像" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-
-                        <!-- Save As -->
-                        <Button Style="{StaticResource GlassButtonStyle}"
-                                Command="{Binding SaveImageAsCommand}"
-                                ToolTip="另存影像 (Ctrl+Shift+S)">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Data="{StaticResource IconSaveAs}"
-                                      Fill="{StaticResource TextPrimaryBrush}" Width="13.5" Height="13.5" Stretch="Uniform"
-                                      Margin="0,0,7,0" VerticalAlignment="Center" />
-                                <TextBlock Text="另存影像" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-
-                    <!-- Right: Viewport Controls -->
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Style="{StaticResource GlassButtonStyle}"
-                                Padding="9,5"
-                                FontSize="11.5"
-                                Margin="0,0,6,0"
-                                Click="OnFitZoomClick"
-                                ToolTip="符合視窗 (Ctrl+0)">
-                            <TextBlock Text="符合" />
-                        </Button>
-                        <Button Style="{StaticResource GlassButtonStyle}"
-                                Padding="9,5"
-                                FontSize="11.5"
-                                Margin="0,0,8,0"
-                                Click="OnActualZoomClick"
-                                ToolTip="原始大小 100%">
-                            <TextBlock Text="{Binding ZoomText}" FontFamily="{StaticResource MonoFontFamily}" />
-                        </Button>
-                        <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
-                                      IsChecked="{Binding IsComparingOriginal, Mode=TwoWay}"
-                                      IsEnabled="{Binding HasImage}"
-                                      Margin="0,0,8,0"
-                                      ToolTip="比對原圖（或按住 Space 鍵）">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Data="{StaticResource IconCompare}"
-                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                      Width="13" Height="13" Stretch="Uniform"
-                                      Margin="0,0,6,0" VerticalAlignment="Center" />
-                                <TextBlock Text="比對原圖" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </ToggleButton>
-                        <Button Style="{StaticResource GlassButtonStyle}"
-                                Padding="10,5"
-                                FontSize="11.5"
-                                Margin="0,0,8,0"
-                                Command="{Binding ReloadShadersCommand}"
-                                ToolTip="重新讀取並編譯所有 Feature / 共通函式庫並立即更新影像 (F5)">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Data="{StaticResource IconRefresh}"
-                                      Stroke="{DynamicResource AccentCyanBrush}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Width="13" Height="13" Stretch="Uniform"
-                                      Margin="0,0,6,0" VerticalAlignment="Center" />
-                                <TextBlock Text="更新影像" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource GlassButtonStyle}"
-                                Padding="10,5"
-                                FontSize="11.5"
-                                Click="OnThemeSettingsClick"
-                                ToolTip="自訂整體色調與按鈕漸層顏色">
-                            <StackPanel Orientation="Horizontal">
-                                <Path Data="{StaticResource IconPalette}"
-                                      Stroke="{DynamicResource AccentCyanBrush}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                      Width="13.5" Height="13.5" Stretch="Uniform"
-                                      Margin="0,0,6,0" VerticalAlignment="Center" />
-                                <TextBlock Text="配色" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-
-                    <!-- Center: Current File Pill -->
-                    <Border HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Background="#12FFFFFF"
-                            BorderBrush="#1AFFFFFF"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Padding="12,4">
-                        <TextBlock Text="{Binding CurrentFileName}"
-                                   FontSize="12"
-                                   Foreground="{StaticResource TextSecondaryBrush}"
-                                   TextTrimming="CharacterEllipsis"
-                                   MaxWidth="320" />
+        <!-- =========================================================
+             REGION 1: TOP TOOLBAR (工具列)
+             ========================================================= -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource GlassPanelBrush}"
+                BorderBrush="{StaticResource BorderStandardBrush}"
+                BorderThickness="1"
+                CornerRadius="0"
+                Padding="12,0">
+            <DockPanel VerticalAlignment="Center">
+                <!-- Left: Swiss Geometric Brand Block + Primary File I/O -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- App Geometric Mark -->
+                    <Border Width="26" Height="26"
+                            CornerRadius="0"
+                            Background="{DynamicResource PrimaryGradientBrush}"
+                            Margin="0,0,10,0">
+                        <Border Width="10" Height="10"
+                                BorderBrush="{DynamicResource PrimaryCtaFgBrush}"
+                                BorderThickness="2"
+                                CornerRadius="0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
                     </Border>
-                </DockPanel>
-            </Border>
+                    <controls:TrackedText Text="KITSUNE"
+                                          FontSize="13.5"
+                                          FontWeight="Bold"
+                                          LetterSpacingEm="0.12"
+                                          Uppercase="True"
+                                          Foreground="{StaticResource TextPrimaryBrush}"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,16,0" />
 
-            <!-- =========================================================
-                 MIDDLE ROW: VIEWPORT | COLOR ANALYSIS | FEATURE STACK
-                 (Strictly matches image-1.png 5-region layout)
-                 ========================================================= -->
-            <Grid Grid.Row="2">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2.35*" MinWidth="340" />
-                    <ColumnDefinition Width="8" />
-                    <ColumnDefinition Width="1*" MinWidth="270" MaxWidth="440" />
-                    <ColumnDefinition Width="8" />
-                    <ColumnDefinition Width="1.08*" MinWidth="310" MaxWidth="520" />
-                </Grid.ColumnDefinitions>
+                    <Rectangle Width="1" Height="22" Fill="{StaticResource BorderSubtleBrush}" Margin="0,0,14,0" />
 
-                <!-- REGION 2: IMAGE VIEWPORT (讀取影像區塊) -->
-                <Border x:Name="ViewportContainer"
-                        Grid.Column="0"
-                        Background="{DynamicResource GlassPanelBrush}"
-                        BorderBrush="{StaticResource GlassBorderBrush}"
+                    <!-- Open Image (Primary CTA: #FAFAFA bg + #0A0A0A Bold text) -->
+                    <Button Style="{StaticResource GradientButtonStyle}"
+                            Command="{Binding OpenImageCommand}"
+                            Margin="0,0,8,0"
+                            ToolTip="讀取影像 (Ctrl+O)">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconOpen}"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Width="13" Height="13" Stretch="Uniform"
+                                  Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <TextBlock Text="讀取影像" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Save Image (Secondary Button: #121216 + 1px border, Hover inverts to white bg + black text) -->
+                    <Button Style="{StaticResource GlassButtonStyle}"
+                            Command="{Binding SaveImageCommand}"
+                            Margin="0,0,8,0"
+                            ToolTip="保存影像並覆寫原檔 (Ctrl+S)">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconSave}"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Width="13" Height="13" Stretch="Uniform"
+                                  Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <TextBlock Text="保存影像" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Save As -->
+                    <Button Style="{StaticResource GlassButtonStyle}"
+                            Command="{Binding SaveImageAsCommand}"
+                            ToolTip="另存影像 (Ctrl+Shift+S)">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconSaveAs}"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Width="13" Height="13" Stretch="Uniform"
+                                  Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <TextBlock Text="另存影像" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Right: Viewport & Shader Controls -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource GlassButtonStyle}"
+                            Padding="10,5"
+                            FontSize="11.5"
+                            Margin="0,0,6,0"
+                            Click="OnFitZoomClick"
+                            ToolTip="符合視窗 (Ctrl+0)">
+                        <TextBlock Text="符合" />
+                    </Button>
+                    <Button Style="{StaticResource GlassButtonStyle}"
+                            Padding="10,5"
+                            FontSize="11.5"
+                            Margin="0,0,8,0"
+                            Click="OnActualZoomClick"
+                            ToolTip="原始大小 100%">
+                        <TextBlock Text="{Binding ZoomText}" FontFamily="{StaticResource MonoFontFamily}" />
+                    </Button>
+                    <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
+                                  IsChecked="{Binding IsComparingOriginal, Mode=TwoWay}"
+                                  IsEnabled="{Binding HasImage}"
+                                  Margin="0,0,8,0"
+                                  ToolTip="比對原圖（或按住 Space 鍵）">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconCompare}"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                  StrokeThickness="1.7"
+                                  Width="13" Height="13" Stretch="Uniform"
+                                  Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="比對原圖" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ToggleButton>
+                    <Button Style="{StaticResource GlassButtonStyle}"
+                            Padding="10,5"
+                            FontSize="11.5"
+                            Margin="0,0,8,0"
+                            Command="{Binding ReloadShadersCommand}"
+                            ToolTip="重新讀取並編譯所有 Feature / 共通函式庫並立即更新影像 (F5)">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconRefresh}"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.7"
+                                  Width="12.5" Height="12.5" Stretch="Uniform"
+                                  Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="更新影像" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GlassButtonStyle}"
+                            Padding="10,5"
+                            FontSize="11.5"
+                            Click="OnThemeSettingsClick"
+                            ToolTip="自訂平面極簡底色與主按鈕反白配色">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconPalette}"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.6"
+                                  Width="13" Height="13" Stretch="Uniform"
+                                  Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="配色" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Center: Current File Editorial Readout -->
+                <Border HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="#0A0A0A"
+                        BorderBrush="{StaticResource BorderSubtleBrush}"
                         BorderThickness="1"
-                        CornerRadius="12"
-                        ClipToBounds="True"
-                        AllowDrop="True"
-                        DragOver="OnViewportDragOver"
-                        Drop="OnViewportDrop"
-                        MouseWheel="OnViewportMouseWheel"
-                        MouseLeftButtonDown="OnViewportMouseDown"
-                        MouseMove="OnViewportMouseMove"
-                        MouseLeftButtonUp="OnViewportMouseUp"
-                        MouseLeave="OnViewportMouseLeave"
-                        SizeChanged="OnViewportSizeChanged"
-                        Effect="{StaticResource PanelShadow}">
-                    <Grid>
-                        <!-- Subtle Studio Grid Backdrop -->
-                        <Rectangle Opacity="0.32" IsHitTestVisible="False">
-                            <Rectangle.Fill>
-                                <DrawingBrush TileMode="Tile" Viewport="0,0,28,28" ViewportUnits="Absolute">
-                                    <DrawingBrush.Drawing>
-                                        <DrawingGroup>
-                                            <GeometryDrawing Brush="#0A0E17">
-                                                <GeometryDrawing.Geometry>
-                                                    <RectangleGeometry Rect="0,0,28,28" />
-                                                </GeometryDrawing.Geometry>
-                                            </GeometryDrawing>
-                                            <GeometryDrawing Brush="#131926">
-                                                <GeometryDrawing.Geometry>
-                                                    <GeometryGroup>
-                                                        <RectangleGeometry Rect="0,0,14,14" />
-                                                        <RectangleGeometry Rect="14,14,14,14" />
-                                                    </GeometryGroup>
-                                                </GeometryDrawing.Geometry>
-                                            </GeometryDrawing>
-                                        </DrawingGroup>
-                                    </DrawingBrush.Drawing>
-                                </DrawingBrush>
-                            </Rectangle.Fill>
-                        </Rectangle>
-
-                        <!-- Zoomable & Pannable Image Surface (Canvas never clips child before RenderTransform) -->
-                        <Canvas x:Name="ViewportCanvas"
-                                ClipToBounds="True"
-                                Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
-                            <Image x:Name="ViewportImage"
-                                   Source="{Binding DisplayBitmap}"
-                                   Width="{Binding ImageWidth}"
-                                   Height="{Binding ImageHeight}"
-                                   Stretch="Fill"
-                                   RenderOptions.BitmapScalingMode="HighQuality"
-                                   SnapsToDevicePixels="True"
-                                   RenderTransformOrigin="0,0">
-                                <Image.RenderTransform>
-                                    <TransformGroup>
-                                        <ScaleTransform x:Name="ImageScale" ScaleX="1" ScaleY="1" />
-                                        <TranslateTransform x:Name="ImageTranslate" X="0" Y="0" />
-                                    </TransformGroup>
-                                </Image.RenderTransform>
-                            </Image>
-                        </Canvas>
-
-                        <!-- Empty State Drop Card -->
-                        <Border HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Background="{DynamicResource CardSurfaceBrush}"
-                                BorderBrush="{StaticResource GlassBorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="16"
-                                Padding="36,30"
-                                Effect="{StaticResource CardShadow}"
-                                Visibility="{Binding HasImage, Converter={StaticResource InverseBoolToVis}}">
-                            <StackPanel HorizontalAlignment="Center" Width="280">
-                                <Border Width="54" Height="54" CornerRadius="15"
-                                        Background="#1F38BDF8"
-                                        BorderBrush="#4438BDF8"
-                                        BorderThickness="1"
-                                        HorizontalAlignment="Center"
-                                        Margin="0,0,0,16">
-                                    <Path Data="{StaticResource IconOriginalImage}"
-                                          Stroke="{DynamicResource AccentCyanBrush}"
-                                          StrokeThickness="1.7"
-                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                          Width="24" Height="24" Stretch="Uniform"
-                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                </Border>
-                                <TextBlock Text="拖曳影像至此處，或點擊讀取"
-                                           FontSize="15"
-                                           FontWeight="SemiBold"
-                                           HorizontalAlignment="Center" />
-                                <TextBlock Text="支援 PNG / JPEG / BMP / TIFF / WebP"
-                                           FontSize="11.5"
-                                           Foreground="{StaticResource TextSecondaryBrush}"
-                                           HorizontalAlignment="Center"
-                                           Margin="0,6,0,18" />
-                                <Button Style="{StaticResource GradientButtonStyle}"
-                                        Command="{Binding OpenImageCommand}"
-                                        HorizontalAlignment="Center"
-                                        Padding="20,8">
-                                    <TextBlock Text="選擇影像檔案" FontSize="12.5" />
-                                </Button>
-                            </StackPanel>
-                        </Border>
-
-                        <!-- Floating ORIGINAL Badge when comparing -->
-                        <Border HorizontalAlignment="Center"
-                                VerticalAlignment="Top"
-                                Margin="0,14,0,0"
-                                Background="#D8F59E0B"
-                                CornerRadius="8"
-                                Padding="12,4"
-                                IsHitTestVisible="False"
-                                Visibility="{Binding IsComparingOriginal, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="ORIGINAL · 原始影像"
-                                       Foreground="#090B11"
-                                       FontSize="11"
-                                       FontWeight="Bold"
-                                       FontFamily="{StaticResource MonoFontFamily}" />
-                        </Border>
-
-                        <!-- Floating Pixel Color Inspector HUD -->
-                        <Border HorizontalAlignment="Left"
-                                VerticalAlignment="Bottom"
-                                Margin="12"
-                                Background="#CC0D111C"
-                                BorderBrush="#24FFFFFF"
-                                BorderThickness="1"
-                                CornerRadius="8"
-                                Padding="10,5"
-                                IsHitTestVisible="False"
-                                Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
-                            <TextBlock Text="{Binding PixelInspectorText}"
-                                       FontFamily="{StaticResource MonoFontFamily}"
-                                       FontSize="11"
-                                       Foreground="#CBD5E1" />
-                        </Border>
-                    </Grid>
+                        CornerRadius="0"
+                        Padding="12,4">
+                    <TextBlock Text="{Binding CurrentFileName}"
+                               FontSize="11.5"
+                               FontFamily="{StaticResource MonoFontFamily}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="320" />
                 </Border>
+            </DockPanel>
+        </Border>
 
-                <!-- Resizable Splitter (Viewport | Color Analysis) -->
-                <GridSplitter Grid.Column="1"
-                              Width="8"
-                              HorizontalAlignment="Stretch"
-                              VerticalAlignment="Stretch"
-                              Background="Transparent"
-                              Cursor="SizeWE" />
+        <!-- =========================================================
+             MIDDLE ROW: VIEWPORT | COLOR ANALYSIS | FEATURE STACK
+             (Strictly matches image-1.png 5-region layout)
+             ========================================================= -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.35*" MinWidth="340" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="1*" MinWidth="270" MaxWidth="440" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="1.08*" MinWidth="310" MaxWidth="520" />
+            </Grid.ColumnDefinitions>
 
-                <!-- REGION 3: COLOR ANALYSIS (色彩分析區塊) -->
-                <Border Grid.Column="2"
-                        Background="{DynamicResource GlassPanelBrush}"
-                        BorderBrush="{StaticResource GlassBorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="12"
-                        Effect="{StaticResource PanelShadow}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
+            <!-- REGION 2: IMAGE VIEWPORT (讀取影像區塊) -->
+            <Border x:Name="ViewportContainer"
+                    Grid.Column="0"
+                    Background="#0A0A0A"
+                    BorderBrush="{StaticResource BorderStandardBrush}"
+                    BorderThickness="1"
+                    CornerRadius="0"
+                    ClipToBounds="True"
+                    AllowDrop="True"
+                    DragOver="OnViewportDragOver"
+                    Drop="OnViewportDrop"
+                    MouseWheel="OnViewportMouseWheel"
+                    MouseLeftButtonDown="OnViewportMouseDown"
+                    MouseMove="OnViewportMouseMove"
+                    MouseLeftButtonUp="OnViewportMouseUp"
+                    MouseLeave="OnViewportMouseLeave"
+                    SizeChanged="OnViewportSizeChanged">
+                <Grid>
+                    <!-- Neutral Monochrome Studio Grid Backdrop -->
+                    <Rectangle Opacity="0.7" IsHitTestVisible="False">
+                        <Rectangle.Fill>
+                            <DrawingBrush TileMode="Tile" Viewport="0,0,28,28" ViewportUnits="Absolute">
+                                <DrawingBrush.Drawing>
+                                    <DrawingGroup>
+                                        <GeometryDrawing Brush="#0A0A0A">
+                                            <GeometryDrawing.Geometry>
+                                                <RectangleGeometry Rect="0,0,28,28" />
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                        <GeometryDrawing Brush="#111114">
+                                            <GeometryDrawing.Geometry>
+                                                <GeometryGroup>
+                                                    <RectangleGeometry Rect="0,0,14,14" />
+                                                    <RectangleGeometry Rect="14,14,14,14" />
+                                                </GeometryGroup>
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                    </DrawingGroup>
+                                </DrawingBrush.Drawing>
+                            </DrawingBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
 
-                        <!-- Header -->
-                        <Border Grid.Row="0"
-                                BorderBrush="#14FFFFFF"
-                                BorderThickness="0,0,0,1"
-                                Padding="14,12">
-                            <DockPanel>
-                                <TextBlock DockPanel.Dock="Right"
-                                           Text="{Binding ColorAnalysis.SampledHintText}"
-                                           FontFamily="{StaticResource MonoFontFamily}"
-                                           FontSize="10"
-                                           Foreground="{StaticResource TextMutedBrush}"
-                                           VerticalAlignment="Center"
-                                           Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}" />
-                                <StackPanel>
-                                    <TextBlock Text="色彩分析" FontSize="14.5" FontWeight="SemiBold" />
-                                    <TextBlock Text="直方圖 · 波形圖 · 向量示波器"
-                                               FontSize="10.5"
-                                               Foreground="{StaticResource TextMutedBrush}"
-                                               Margin="0,2,0,0" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
+                    <!-- Zoomable & Pannable Image Surface -->
+                    <Canvas x:Name="ViewportCanvas"
+                            ClipToBounds="True"
+                            Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
+                        <Image x:Name="ViewportImage"
+                               Source="{Binding DisplayBitmap}"
+                               Width="{Binding ImageWidth}"
+                               Height="{Binding ImageHeight}"
+                               Stretch="Fill"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               SnapsToDevicePixels="True"
+                               RenderTransformOrigin="0,0">
+                            <Image.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform x:Name="ImageScale" ScaleX="1" ScaleY="1" />
+                                    <TranslateTransform x:Name="ImageTranslate" X="0" Y="0" />
+                                </TransformGroup>
+                            </Image.RenderTransform>
+                        </Image>
+                    </Canvas>
 
-                        <!-- Empty State -->
-                        <StackPanel Grid.Row="1"
+                    <!-- Empty State Floating Editorial Card (1px #52525B + 6px 6px 0px #000000 shadow) -->
+                    <ContentControl Style="{StaticResource EditorialFloatingBoxStyle}"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
+                                    Padding="34,28"
                                     Visibility="{Binding HasImage, Converter={StaticResource InverseBoolToVis}}">
-                            <TextBlock Text="尚未讀取影像"
-                                       Foreground="{StaticResource TextSecondaryBrush}"
-                                       FontSize="12.5"
-                                       HorizontalAlignment="Center" />
-                            <TextBlock Text="讀取後自動顯示即時分析圖表"
-                                       Foreground="{StaticResource TextMutedBrush}"
-                                       FontSize="11"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,4,0,0" />
+                        <StackPanel Width="290">
+                            <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                            Foreground="{StaticResource TextCaptionBrush}"
+                                            Content="VIEWPORT · STANDBY"
+                                            Margin="0,0,0,14" />
+                            <Border Width="44" Height="44"
+                                    CornerRadius="0"
+                                    Background="#0A0A0A"
+                                    BorderBrush="{StaticResource BorderStandardBrush}"
+                                    BorderThickness="1"
+                                    HorizontalAlignment="Left"
+                                    Margin="0,0,0,14">
+                                <Path Data="{StaticResource IconOriginalImage}"
+                                      Stroke="{StaticResource TextPrimaryBrush}"
+                                      StrokeThickness="1.6"
+                                      Width="22" Height="22" Stretch="Uniform"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="拖曳影像至此處，或點擊讀取"
+                                       FontSize="15.5"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}" />
+                            <Control Style="{StaticResource EditorialSectionRuleStyle}" Margin="0,8,0,10" />
+                            <TextBlock Text="支援格式：PNG · JPEG · BMP · TIFF · WEBP"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource TextCaptionBrush}"
+                                       Margin="0,0,0,20" />
+                            <Button Style="{StaticResource GradientButtonStyle}"
+                                    Command="{Binding OpenImageCommand}"
+                                    HorizontalAlignment="Left"
+                                    Padding="20,8">
+                                <TextBlock Text="選擇影像檔案" FontSize="12" />
+                            </Button>
                         </StackPanel>
+                    </ContentControl>
 
-                        <!-- Charts & Statistics -->
-                        <ScrollViewer Grid.Row="1"
+                    <!-- Floating ORIGINAL Compare Overlay (1px #52525B + 6px 6px 0px #000000 shadow) -->
+                    <ContentControl Style="{StaticResource EditorialFloatingBoxStyle}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Margin="0,14,6,0"
+                                    Padding="12,6"
+                                    IsHitTestVisible="False"
+                                    Visibility="{Binding IsComparingOriginal, Converter={StaticResource BoolToVis}}">
+                        <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                        Content="ORIGINAL · 原始影像比對中" />
+                    </ContentControl>
+
+                    <!-- Floating Pixel Color Inspector HUD (1px #52525B + 6px 6px 0px #000000 shadow) -->
+                    <ContentControl Style="{StaticResource EditorialFloatingBoxStyle}"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Bottom"
+                                    Margin="12,0,0,18"
+                                    Padding="10,5"
+                                    IsHitTestVisible="False"
+                                    Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{Binding PixelInspectorText}"
+                                   FontFamily="{StaticResource MonoFontFamily}"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextSecondaryBrush}" />
+                    </ContentControl>
+                </Grid>
+            </Border>
+
+            <!-- Resizable Splitter (Viewport | Color Analysis) -->
+            <GridSplitter Grid.Column="1"
+                          Width="8"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Background="Transparent"
+                          Cursor="SizeWE" />
+
+            <!-- REGION 3: COLOR ANALYSIS (色彩分析區塊) -->
+            <Border Grid.Column="2"
+                    Background="{DynamicResource GlassPanelBrush}"
+                    BorderBrush="{StaticResource BorderStandardBrush}"
+                    BorderThickness="1"
+                    CornerRadius="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Header with Swiss Editorial Title Decoration -->
+                    <Border Grid.Row="0"
+                            BorderBrush="{StaticResource BorderSubtleBrush}"
+                            BorderThickness="0,0,0,1"
+                            Padding="14,12">
+                        <DockPanel>
+                            <ContentControl DockPanel.Dock="Right"
+                                            Style="{StaticResource EditorialStatusBadgeStyle}"
+                                            Foreground="{StaticResource TextCaptionBrush}"
+                                            Content="{Binding ColorAnalysis.SampledHintText}"
+                                            VerticalAlignment="Top"
+                                            Margin="8,2,0,0"
+                                            Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}" />
+                            <StackPanel>
+                                <TextBlock Text="色彩分析"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                <Control Style="{StaticResource EditorialSectionRuleStyle}" Margin="0,6,0,6" />
+                                <TextBlock Text="直方圖 · 波形示波器 · 向量示波器"
+                                           FontSize="10.5"
+                                           Foreground="{StaticResource TextCaptionBrush}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Empty State -->
+                    <StackPanel Grid.Row="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Visibility="{Binding HasImage, Converter={StaticResource InverseBoolToVis}}">
+                        <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                        Foreground="{StaticResource TextInactiveBrush}"
+                                        Content="NO SIGNAL · 尚未讀取影像"
+                                        HorizontalAlignment="Center" />
+                        <TextBlock Text="讀取後自動顯示即時分析圖表"
+                                   Foreground="{StaticResource TextInactiveBrush}"
+                                   FontSize="11"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,6,0,0" />
+                    </StackPanel>
+
+                    <!-- Charts & Statistics -->
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  Padding="10,10,6,10"
+                                  Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <!-- Card 1: Histogram -->
+                            <Border Background="{DynamicResource CardSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="0"
+                                    Padding="10,9"
+                                    Margin="0,0,0,10">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,7">
+                                        <ToggleButton DockPanel.Dock="Right"
+                                                      Style="{StaticResource GlassToggleButtonStyle}"
+                                                      IsChecked="{Binding ColorAnalysis.UseLogScale, Mode=TwoWay}"
+                                                      Padding="6,2"
+                                                      FontSize="10"
+                                                      ToolTip="對數刻度顯示（方便觀察暗部與細節分布）">
+                                            <TextBlock Text="LOG" FontFamily="{StaticResource MonoFontFamily}" />
+                                        </ToggleButton>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,4,0">
+                                            <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
+                                                          IsChecked="{Binding ColorAnalysis.IsHistogramLuma, Mode=TwoWay}"
+                                                          Padding="6,2" FontSize="10" Margin="0,0,3,0" Content="亮度" />
+                                            <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
+                                                          IsChecked="{Binding ColorAnalysis.IsHistogramRgbOverlay, Mode=TwoWay}"
+                                                          Padding="6,2" FontSize="10" Margin="0,0,3,0" Content="RGB" />
+                                            <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
+                                                          IsChecked="{Binding ColorAnalysis.IsHistogramRgbChannels, Mode=TwoWay}"
+                                                          Padding="6,2" FontSize="10" Content="分離" />
+                                        </StackPanel>
+                                        <TextBlock Text="直方圖" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" />
+                                    </DockPanel>
+
+                                    <Border CornerRadius="0" ClipToBounds="True" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Background="#0A0A0A">
+                                        <Image Source="{Binding ColorAnalysis.HistogramBitmap}"
+                                               Height="118"
+                                               Stretch="Fill"
+                                               RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                    </Border>
+
+                                    <DockPanel Margin="2,4,2,0">
+                                        <TextBlock DockPanel.Dock="Right" Text="255" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextCaptionBrush}" />
+                                        <TextBlock DockPanel.Dock="Left" Text="0" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextCaptionBrush}" />
+                                        <TextBlock Text="128" HorizontalAlignment="Center" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextCaptionBrush}" />
+                                    </DockPanel>
+
+                                    <!-- Clipping Status Badges -->
+                                    <DockPanel Margin="0,7,0,0">
+                                        <Border Background="#0A0A0A"
+                                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="0"
+                                                Padding="6,3"
+                                                DockPanel.Dock="Left">
+                                            <StackPanel Orientation="Horizontal">
+                                                <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                                                Foreground="{StaticResource TextCaptionBrush}"
+                                                                Content="SHADOW"
+                                                                Margin="0,0,6,0" />
+                                                <TextBlock Text="{Binding ColorAnalysis.ShadowClipText}"
+                                                           FontSize="10"
+                                                           FontFamily="{StaticResource MonoFontFamily}"
+                                                           FontWeight="Bold"
+                                                           VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{StaticResource TextInactiveBrush}" />
+                                                            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ColorAnalysis.HasShadowClip}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Background="#0A0A0A"
+                                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="0"
+                                                Padding="6,3"
+                                                DockPanel.Dock="Right"
+                                                HorizontalAlignment="Right">
+                                            <StackPanel Orientation="Horizontal">
+                                                <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                                                Foreground="{StaticResource TextCaptionBrush}"
+                                                                Content="HIGHLIGHT"
+                                                                Margin="0,0,6,0" />
+                                                <TextBlock Text="{Binding ColorAnalysis.HighlightClipText}"
+                                                           FontSize="10"
+                                                           FontFamily="{StaticResource MonoFontFamily}"
+                                                           FontWeight="Bold"
+                                                           VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{StaticResource TextInactiveBrush}" />
+                                                            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ColorAnalysis.HasHighlightClip}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                        <Grid />
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 2: Waveform / RGB Parade -->
+                            <Border Background="{DynamicResource CardSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="0"
+                                    Padding="10,9"
+                                    Margin="0,0,0,10">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,7">
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                            <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
+                                                          IsChecked="{Binding ColorAnalysis.IsWaveformLuma, Mode=TwoWay}"
+                                                          Padding="6,2" FontSize="10" Margin="0,0,3,0" Content="亮度" />
+                                            <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
+                                                          IsChecked="{Binding ColorAnalysis.IsWaveformParade, Mode=TwoWay}"
+                                                          Padding="6,2" FontSize="10" Content="RGB 並列" />
+                                        </StackPanel>
+                                        <TextBlock Text="波形示波器" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                    <Border CornerRadius="0" ClipToBounds="True" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Background="#0A0A0A">
+                                        <Image Source="{Binding ColorAnalysis.WaveformBitmap}"
+                                               Height="114"
+                                               Stretch="Fill"
+                                               RenderOptions.BitmapScalingMode="HighQuality" />
+                                    </Border>
+                                    <DockPanel Margin="2,4,2,0">
+                                        <TextBlock DockPanel.Dock="Left" Text="0 — 50 — 100 IRE" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextCaptionBrush}" />
+                                        <TextBlock DockPanel.Dock="Right" Text="水平位置分布" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" />
+                                    </DockPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 3: Vectorscope (0px Square Technical Scope Frame) -->
+                            <Border Background="{DynamicResource CardSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="0"
+                                    Padding="10,9"
+                                    Margin="0,0,0,10">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,7">
+                                        <ContentControl DockPanel.Dock="Right"
+                                                        Style="{StaticResource EditorialStatusBadgeStyle}"
+                                                        Foreground="{StaticResource TextCaptionBrush}"
+                                                        Content="REC.709 CB/CR" />
+                                        <TextBlock Text="向量示波器" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                    <Border CornerRadius="0"
+                                            ClipToBounds="True"
+                                            BorderBrush="{StaticResource BorderSubtleBrush}"
+                                            BorderThickness="1"
+                                            Width="168"
+                                            Height="168"
+                                            HorizontalAlignment="Center"
+                                            Background="#0A0A0A">
+                                        <Image Source="{Binding ColorAnalysis.VectorscopeBitmap}"
+                                               Stretch="Fill"
+                                               RenderOptions.BitmapScalingMode="HighQuality" />
+                                    </Border>
+                                    <TextBlock Text="膚色參考軸 · 目標框：R / Mg / B / Cy / G / Yl"
+                                               FontSize="9.5"
+                                               Foreground="{StaticResource TextCaptionBrush}"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 4: Editorial Monochrome Color Statistics -->
+                            <Border Background="{DynamicResource CardSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="0"
+                                    Padding="10,9">
+                                <StackPanel>
+                                    <TextBlock Text="色彩統計" FontSize="12" FontWeight="Bold" Margin="0,0,0,8" />
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Border Grid.Row="0" Grid.Column="0" Background="#0A0A0A" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Padding="7,5" Margin="0,0,3,6">
+                                            <StackPanel>
+                                                <TextBlock Text="亮度均值 (MEAN)" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" />
+                                                <TextBlock Text="{Binding ColorAnalysis.MeanLumaText}" FontSize="13.5" FontWeight="Bold" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="1" Background="#0A0A0A" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Padding="7,5" Margin="3,0,0,6">
+                                            <StackPanel>
+                                                <TextBlock Text="標準差 (STD DEV)" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" />
+                                                <TextBlock Text="{Binding ColorAnalysis.StdDevLumaText}" FontSize="13.5" FontWeight="Bold" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Row="1" Grid.Column="0" Background="#0A0A0A" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Padding="7,5" Margin="0,0,3,0">
+                                            <StackPanel>
+                                                <TextBlock Text="中位數 (MEDIAN)" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" />
+                                                <TextBlock Text="{Binding ColorAnalysis.MedianLumaText}" FontSize="13.5" FontWeight="Bold" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Row="1" Grid.Column="1" Background="#0A0A0A" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Padding="7,5" Margin="3,0,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="平均飽和度 (SAT)" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" />
+                                                <TextBlock Text="{Binding ColorAnalysis.AvgSaturationText}" FontSize="13.5" FontWeight="Bold" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Background="#0A0A0A" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="0" Padding="6,5" Margin="0,0,3,0">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="R MEAN" FontFamily="{StaticResource MonoFontFamily}" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding ColorAnalysis.MeanRText}" FontSize="11.5" FontWeight="Bold" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Column="1" Background="#0A0A0A" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="0" Padding="6,5" Margin="2,0">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="G MEAN" FontFamily="{StaticResource MonoFontFamily}" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding ColorAnalysis.MeanGText}" FontSize="11.5" FontWeight="Bold" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Grid.Column="2" Background="#0A0A0A" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="0" Padding="6,5" Margin="3,0,0,0">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="B MEAN" FontFamily="{StaticResource MonoFontFamily}" FontSize="9.5" Foreground="{StaticResource TextCaptionBrush}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding ColorAnalysis.MeanBText}" FontSize="11.5" FontWeight="Bold" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Resizable Splitter (Color Analysis | Feature Stack) -->
+            <GridSplitter Grid.Column="3"
+                          Width="8"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Background="Transparent"
+                          Cursor="SizeWE" />
+
+            <!-- REGION 4: FEATURE STACK (Feature區塊) -->
+            <Border Grid.Column="4"
+                    Background="{DynamicResource GlassPanelBrush}"
+                    BorderBrush="{StaticResource BorderStandardBrush}"
+                    BorderThickness="1"
+                    CornerRadius="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Feature Panel Header with Swiss Editorial Title Decoration -->
+                    <Border Grid.Row="0"
+                            BorderBrush="{StaticResource BorderSubtleBrush}"
+                            BorderThickness="0,0,0,1"
+                            Padding="14,12">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                                <Button Style="{StaticResource CardIconButtonStyle}"
+                                        Width="28" Height="28"
+                                        Margin="0,0,4,0"
+                                        Command="{Binding ReloadShadersCommand}"
+                                        ToolTip="重新編譯所有 Feature 並更新影像 (F5)">
+                                    <Path Data="{StaticResource IconRefresh}"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.7"
+                                          Width="13" Height="13" Stretch="Uniform" />
+                                </Button>
+                                <Button Style="{StaticResource CardIconButtonStyle}"
+                                        Width="28" Height="28"
+                                        Margin="0,0,4,0"
+                                        Click="OnManageCommonLibrariesClick"
+                                        ToolTip="管理 / 編輯共通 HLSL 函式庫 (Features/Common)">
+                                    <Path Data="{StaticResource IconLibrary}"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.6"
+                                          Width="13.5" Height="13.5" Stretch="Uniform" />
+                                </Button>
+                                <Button Style="{StaticResource CardIconButtonStyle}"
+                                        Width="28" Height="28"
+                                        Margin="0,0,6,0"
+                                        Click="OnEditTemplateClick"
+                                        ToolTip="編輯自定義 Feature 模板 (_Template.hlsl)">
+                                    <Path Data="{StaticResource IconTemplate}"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                          StrokeThickness="1.6"
+                                          Width="13" Height="13" Stretch="Uniform" />
+                                </Button>
+                                <Button Style="{StaticResource GradientButtonStyle}"
+                                        Padding="11,5.5"
+                                        FontSize="12"
+                                        Click="OnAddFeatureClick"
+                                        ToolTip="新增內建或自定義 Feature">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconPlus}"
+                                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                              Width="11" Height="11" Stretch="Uniform"
+                                              Margin="0,0,5,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="新增 Feature" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Feature 管線"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                <Control Style="{StaticResource EditorialSectionRuleStyle}" Margin="0,6,0,6" />
+                                <TextBlock Text="由上往下計算 · 拖曳卡片可調整順序"
+                                           FontSize="10.5"
+                                           Foreground="{StaticResource TextCaptionBrush}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Feature Cards Stack -->
+                    <Grid Grid.Row="1">
+                        <ScrollViewer x:Name="FeatureScrollViewer"
                                       VerticalScrollBarVisibility="Auto"
                                       Padding="10,10,6,10"
-                                      Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}">
-                            <StackPanel>
-                                <!-- Card 1: Histogram (Photoshop-style Luminosity / RGB / Channels + Log) -->
-                                <Border Background="{DynamicResource CardSurfaceBrush}"
-                                        BorderBrush="{StaticResource GlassBorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="11"
-                                        Padding="10,9"
-                                        Margin="0,0,0,9"
-                                        Effect="{StaticResource CardShadow}">
-                                    <StackPanel>
-                                        <DockPanel Margin="0,0,0,7">
-                                            <ToggleButton DockPanel.Dock="Right"
-                                                          Style="{StaticResource GlassToggleButtonStyle}"
-                                                          IsChecked="{Binding ColorAnalysis.UseLogScale, Mode=TwoWay}"
-                                                          Padding="6,2"
-                                                          FontSize="10"
-                                                          ToolTip="對數刻度顯示（方便觀察暗部與細節分布）">
-                                                <TextBlock Text="Log" FontFamily="{StaticResource MonoFontFamily}" />
-                                            </ToggleButton>
-                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,4,0">
-                                                <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
-                                                              IsChecked="{Binding ColorAnalysis.IsHistogramLuma, Mode=TwoWay}"
-                                                              Padding="6,2" FontSize="10" Margin="0,0,3,0" Content="亮度" />
-                                                <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
-                                                              IsChecked="{Binding ColorAnalysis.IsHistogramRgbOverlay, Mode=TwoWay}"
-                                                              Padding="6,2" FontSize="10" Margin="0,0,3,0" Content="RGB" />
-                                                <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
-                                                              IsChecked="{Binding ColorAnalysis.IsHistogramRgbChannels, Mode=TwoWay}"
-                                                              Padding="6,2" FontSize="10" Content="分離" />
-                                            </StackPanel>
-                                            <TextBlock Text="直方圖" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                        </DockPanel>
-
-                                        <Border CornerRadius="7" ClipToBounds="True" BorderBrush="#1AFFFFFF" BorderThickness="1" Background="#0C1016">
-                                            <Image Source="{Binding ColorAnalysis.HistogramBitmap}"
-                                                   Height="118"
-                                                   Stretch="Fill"
-                                                   RenderOptions.BitmapScalingMode="NearestNeighbor" />
-                                        </Border>
-
-                                        <DockPanel Margin="2,4,2,0">
-                                            <TextBlock DockPanel.Dock="Right" Text="255" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextMutedBrush}" />
-                                            <TextBlock DockPanel.Dock="Left" Text="0" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextMutedBrush}" />
-                                            <TextBlock Text="128" HorizontalAlignment="Center" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextMutedBrush}" />
-                                        </DockPanel>
-
-                                        <!-- Clipping Indicators -->
-                                        <DockPanel Margin="0,6,0,0">
-                                            <Border Background="#18FFFFFF" CornerRadius="5" Padding="6,2" DockPanel.Dock="Left">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="暗部裁切 " FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
-                                                    <TextBlock Text="{Binding ColorAnalysis.ShadowClipText}" FontSize="10" FontFamily="{StaticResource MonoFontFamily}" FontWeight="SemiBold">
-                                                        <TextBlock.Style>
-                                                            <Style TargetType="TextBlock">
-                                                                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding ColorAnalysis.HasShadowClip}" Value="True">
-                                                                        <Setter Property="Foreground" Value="{StaticResource AccentAmberBrush}" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </TextBlock.Style>
-                                                    </TextBlock>
-                                                </StackPanel>
-                                            </Border>
-                                            <Border Background="#18FFFFFF" CornerRadius="5" Padding="6,2" DockPanel.Dock="Right" HorizontalAlignment="Right">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="高光裁切 " FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
-                                                    <TextBlock Text="{Binding ColorAnalysis.HighlightClipText}" FontSize="10" FontFamily="{StaticResource MonoFontFamily}" FontWeight="SemiBold">
-                                                        <TextBlock.Style>
-                                                            <Style TargetType="TextBlock">
-                                                                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding ColorAnalysis.HasHighlightClip}" Value="True">
-                                                                        <Setter Property="Foreground" Value="{StaticResource AccentDangerBrush}" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </TextBlock.Style>
-                                                    </TextBlock>
-                                                </StackPanel>
-                                            </Border>
-                                            <Grid />
-                                        </DockPanel>
-                                    </StackPanel>
-                                </Border>
-
-                                <!-- Card 2: Waveform / RGB Parade -->
-                                <Border Background="{DynamicResource CardSurfaceBrush}"
-                                        BorderBrush="{StaticResource GlassBorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="11"
-                                        Padding="10,9"
-                                        Margin="0,0,0,9"
-                                        Effect="{StaticResource CardShadow}">
-                                    <StackPanel>
-                                        <DockPanel Margin="0,0,0,7">
-                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                                <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
-                                                              IsChecked="{Binding ColorAnalysis.IsWaveformLuma, Mode=TwoWay}"
-                                                              Padding="6,2" FontSize="10" Margin="0,0,3,0" Content="亮度" />
-                                                <ToggleButton Style="{StaticResource GlassToggleButtonStyle}"
-                                                              IsChecked="{Binding ColorAnalysis.IsWaveformParade, Mode=TwoWay}"
-                                                              Padding="6,2" FontSize="10" Content="RGB 並列" />
-                                            </StackPanel>
-                                            <TextBlock Text="波形示波器" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                        </DockPanel>
-                                        <Border CornerRadius="7" ClipToBounds="True" BorderBrush="#1AFFFFFF" BorderThickness="1" Background="#0C1016">
-                                            <Image Source="{Binding ColorAnalysis.WaveformBitmap}"
-                                                   Height="114"
-                                                   Stretch="Fill"
-                                                   RenderOptions.BitmapScalingMode="HighQuality" />
-                                        </Border>
-                                        <DockPanel Margin="2,4,2,0">
-                                            <TextBlock DockPanel.Dock="Left" Text="0 — 50 — 100 IRE" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextMutedBrush}" />
-                                            <TextBlock DockPanel.Dock="Right" Text="水平位置分布" FontSize="9.5" Foreground="{StaticResource TextMutedBrush}" />
-                                        </DockPanel>
-                                    </StackPanel>
-                                </Border>
-
-                                <!-- Card 3: Vectorscope -->
-                                <Border Background="{DynamicResource CardSurfaceBrush}"
-                                        BorderBrush="{StaticResource GlassBorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="11"
-                                        Padding="10,9"
-                                        Margin="0,0,0,9"
-                                        Effect="{StaticResource CardShadow}">
-                                    <StackPanel>
-                                        <DockPanel Margin="0,0,0,7">
-                                            <TextBlock DockPanel.Dock="Right" Text="Rec.709 Cb/Cr" FontSize="9.5" FontFamily="{StaticResource MonoFontFamily}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
-                                            <TextBlock Text="向量示波器" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                        </DockPanel>
-                                        <Border CornerRadius="90"
-                                                ClipToBounds="True"
-                                                BorderBrush="#22FFFFFF"
+                                      AllowDrop="True"
+                                      DragOver="OnFeatureStackDragOver"
+                                      Drop="OnFeatureStackDrop">
+                            <ItemsControl x:Name="FeatureStackControl"
+                                          ItemsSource="{Binding FeatureStack}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="FeatureCard"
+                                                Background="{DynamicResource CardSurfaceBrush}"
+                                                BorderBrush="{StaticResource BorderStandardBrush}"
                                                 BorderThickness="1"
-                                                Width="168"
-                                                Height="168"
-                                                HorizontalAlignment="Center"
-                                                Background="#0C1016">
-                                            <Image Source="{Binding ColorAnalysis.VectorscopeBitmap}"
-                                                   Stretch="Fill"
-                                                   RenderOptions.BitmapScalingMode="HighQuality" />
-                                        </Border>
-                                        <TextBlock Text="黃線：膚色參考軸 · 方框：R / Mg / B / Cy / G / Yl"
-                                                   FontSize="9.5"
-                                                   Foreground="{StaticResource TextMutedBrush}"
-                                                   HorizontalAlignment="Center"
-                                                   Margin="0,6,0,0" />
-                                    </StackPanel>
-                                </Border>
+                                                CornerRadius="0"
+                                                Margin="0,0,0,9"
+                                                Opacity="{Binding CardOpacity}"
+                                                PreviewMouseLeftButtonDown="OnFeatureCardMouseDown"
+                                                PreviewMouseMove="OnFeatureCardMouseMove">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <!-- 3px Solid White Left Indicator Bar for Active Pipeline Item -->
+                                                    <ColumnDefinition Width="3" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
 
-                                <!-- Card 4: Photoshop-Style Color Statistics -->
-                                <Border Background="{DynamicResource CardSurfaceBrush}"
-                                        BorderBrush="{StaticResource GlassBorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="11"
-                                        Padding="10,9"
-                                        Effect="{StaticResource CardShadow}">
-                                    <StackPanel>
-                                        <TextBlock Text="色彩統計" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,7" />
-                                        <Grid Margin="0,0,0,7">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                            </Grid.RowDefinitions>
+                                                <Rectangle Grid.Column="0">
+                                                    <Rectangle.Style>
+                                                        <Style TargetType="Rectangle">
+                                                            <Setter Property="Fill" Value="{StaticResource TextPrimaryBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Enabled}" Value="False">
+                                                                    <Setter Property="Fill" Value="{StaticResource BorderSubtleBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Rectangle.Style>
+                                                </Rectangle>
 
-                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,4,5">
-                                                <TextBlock Text="亮度均值 (Mean)" FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
-                                                <TextBlock Text="{Binding ColorAnalysis.MeanLumaText}" FontSize="13" FontWeight="SemiBold" FontFamily="{StaticResource MonoFontFamily}" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="4,0,0,5">
-                                                <TextBlock Text="標準差 (Std Dev)" FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
-                                                <TextBlock Text="{Binding ColorAnalysis.StdDevLumaText}" FontSize="13" FontWeight="SemiBold" FontFamily="{StaticResource MonoFontFamily}" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,4,0">
-                                                <TextBlock Text="中位數 (Median)" FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
-                                                <TextBlock Text="{Binding ColorAnalysis.MedianLumaText}" FontSize="13" FontWeight="SemiBold" FontFamily="{StaticResource MonoFontFamily}" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="4,0,0,0">
-                                                <TextBlock Text="平均飽和度" FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
-                                                <TextBlock Text="{Binding ColorAnalysis.AvgSaturationText}" FontSize="13" FontWeight="SemiBold" FontFamily="{StaticResource MonoFontFamily}" />
-                                            </StackPanel>
-                                        </Grid>
-
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Border Grid.Column="0" Background="#1CFB7185" CornerRadius="6" Padding="6,4" Margin="0,0,3,0">
-                                                <StackPanel HorizontalAlignment="Center">
-                                                    <TextBlock Text="R 均值" FontSize="9.5" Foreground="#FDA4AF" HorizontalAlignment="Center" />
-                                                    <TextBlock Text="{Binding ColorAnalysis.MeanRText}" FontSize="11.5" FontWeight="SemiBold" FontFamily="{StaticResource MonoFontFamily}" Foreground="#FFE4E6" HorizontalAlignment="Center" />
-                                                </StackPanel>
-                                            </Border>
-                                            <Border Grid.Column="1" Background="#1C34D399" CornerRadius="6" Padding="6,4" Margin="2,0">
-                                                <StackPanel HorizontalAlignment="Center">
-                                                    <TextBlock Text="G 均值" FontSize="9.5" Foreground="#6EE7B7" HorizontalAlignment="Center" />
-                                                    <TextBlock Text="{Binding ColorAnalysis.MeanGText}" FontSize="11.5" FontWeight="SemiBold" FontFamily="{StaticResource MonoFontFamily}" Foreground="#D1FAE5" HorizontalAlignment="Center" />
-                                                </StackPanel>
-                                            </Border>
-                                            <Border Grid.Column="2" Background="#1C38BDF8" CornerRadius="6" Padding="6,4" Margin="3,0,0,0">
-                                                <StackPanel HorizontalAlignment="Center">
-                                                    <TextBlock Text="B 均值" FontSize="9.5" Foreground="#7DD3FC" HorizontalAlignment="Center" />
-                                                    <TextBlock Text="{Binding ColorAnalysis.MeanBText}" FontSize="11.5" FontWeight="SemiBold" FontFamily="{StaticResource MonoFontFamily}" Foreground="#E0F2FE" HorizontalAlignment="Center" />
-                                                </StackPanel>
-                                            </Border>
-                                        </Grid>
-                                    </StackPanel>
-                                </Border>
-                            </StackPanel>
-                        </ScrollViewer>
-                    </Grid>
-                </Border>
-
-                <!-- Resizable Splitter (Color Analysis | Feature Stack) -->
-                <GridSplitter Grid.Column="3"
-                              Width="8"
-                              HorizontalAlignment="Stretch"
-                              VerticalAlignment="Stretch"
-                              Background="Transparent"
-                              Cursor="SizeWE" />
-
-                <!-- REGION 4: FEATURE STACK (Feature區塊) -->
-                <Border Grid.Column="4"
-                        Background="{DynamicResource GlassPanelBrush}"
-                        BorderBrush="{StaticResource GlassBorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="12"
-                        Effect="{StaticResource PanelShadow}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-
-                        <!-- Feature Panel Header -->
-                        <Border Grid.Row="0"
-                                BorderBrush="#14FFFFFF"
-                                BorderThickness="0,0,0,1"
-                                Padding="14,12">
-                            <DockPanel>
-                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Button Style="{StaticResource CardIconButtonStyle}"
-                                            Width="30" Height="30"
-                                            Margin="0,0,5,0"
-                                            Command="{Binding ReloadShadersCommand}"
-                                            ToolTip="重新編譯所有 Feature 並更新影像 (F5)">
-                                        <Path Data="{StaticResource IconRefresh}"
-                                              Stroke="{DynamicResource AccentCyanBrush}"
-                                              StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                              Width="13.5" Height="13.5" Stretch="Uniform" />
-                                    </Button>
-                                    <Button Style="{StaticResource CardIconButtonStyle}"
-                                            Width="30" Height="30"
-                                            Margin="0,0,5,0"
-                                            Click="OnManageCommonLibrariesClick"
-                                            ToolTip="管理 / 編輯共通 HLSL 函式庫 (Features/Common)">
-                                        <Path Data="{StaticResource IconLibrary}"
-                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                              StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                              Width="14" Height="14" Stretch="Uniform" />
-                                    </Button>
-                                    <Button Style="{StaticResource CardIconButtonStyle}"
-                                            Width="30" Height="30"
-                                            Margin="0,0,6,0"
-                                            Click="OnEditTemplateClick"
-                                            ToolTip="編輯自定義 Feature 模板 (_Template.hlsl)">
-                                        <Path Data="{StaticResource IconTemplate}"
-                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                              StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                              Width="13.5" Height="13.5" Stretch="Uniform" />
-                                    </Button>
-                                    <Button Style="{StaticResource GradientButtonStyle}"
-                                            Padding="11,5.5"
-                                            FontSize="12"
-                                            Click="OnAddFeatureClick"
-                                            ToolTip="新增內建或自定義 Feature">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Path Data="{StaticResource IconPlus}"
-                                                  Fill="White" Width="11" Height="11" Stretch="Uniform"
-                                                  Margin="0,0,5,0" VerticalAlignment="Center" />
-                                            <TextBlock Text="新增 Feature" VerticalAlignment="Center" />
-                                        </StackPanel>
-                                    </Button>
-                                </StackPanel>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="Feature 管線"
-                                               FontSize="14.5"
-                                               FontWeight="SemiBold" />
-                                    <TextBlock Text="由上往下計算 · 拖曳卡片可調整順序"
-                                               FontSize="10.5"
-                                               Foreground="{StaticResource TextMutedBrush}"
-                                               Margin="0,2,0,0" />
-                                </StackPanel>
-                            </DockPanel>
-                        </Border>
-
-                        <!-- Feature Cards Stack -->
-                        <Grid Grid.Row="1">
-                            <ScrollViewer x:Name="FeatureScrollViewer"
-                                          VerticalScrollBarVisibility="Auto"
-                                          Padding="10,10,6,10"
-                                          AllowDrop="True"
-                                          DragOver="OnFeatureStackDragOver"
-                                          Drop="OnFeatureStackDrop">
-                                <ItemsControl x:Name="FeatureStackControl"
-                                              ItemsSource="{Binding FeatureStack}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border x:Name="FeatureCard"
-                                                    Background="{DynamicResource CardSurfaceBrush}"
-                                                    BorderBrush="{StaticResource GlassBorderBrush}"
-                                                    BorderThickness="1"
-                                                    CornerRadius="12"
-                                                    Padding="12,10"
-                                                    Margin="0,0,0,9"
-                                                    Opacity="{Binding CardOpacity}"
-                                                    Effect="{StaticResource CardShadow}"
-                                                    PreviewMouseLeftButtonDown="OnFeatureCardMouseDown"
-                                                    PreviewMouseMove="OnFeatureCardMouseMove">
-                                                <StackPanel>
+                                                <StackPanel Grid.Column="1" Margin="11,10,11,10">
                                                     <!-- Card Header Row -->
-                                                    <DockPanel Margin="0,0,0,6">
+                                                    <DockPanel Margin="0,0,0,7">
                                                         <!-- Right Action Buttons -->
                                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                                             <Button Style="{StaticResource CardIconButtonStyle}"
@@ -1040,7 +1097,7 @@
                                                                     ToolTip="以內建編輯器檢視 / 編輯 HLSL 原始碼">
                                                                 <Path Data="{StaticResource IconCode}"
                                                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                                      StrokeThickness="1.7"
                                                                       Width="12" Height="12" Stretch="Uniform" />
                                                             </Button>
                                                             <Button Style="{StaticResource CardIconButtonStyle}"
@@ -1048,7 +1105,7 @@
                                                                     ToolTip="選擇外部編輯器開啟此 .hlsl 檔案">
                                                                 <Path Data="{StaticResource IconExternalLink}"
                                                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                                      StrokeThickness="1.7"
                                                                       Width="11.5" Height="11.5" Stretch="Uniform" />
                                                             </Button>
                                                             <Button Style="{StaticResource CardIconButtonStyle}"
@@ -1056,44 +1113,43 @@
                                                                     ToolTip="移除此 Feature">
                                                                 <Path Data="{StaticResource IconClose}"
                                                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                                                      StrokeThickness="1.8" StrokeStartLineCap="Round"
+                                                                      StrokeThickness="1.8"
                                                                       Width="10" Height="10" Stretch="Uniform" />
                                                             </Button>
                                                         </StackPanel>
 
-                                                        <!-- Left: Drag Handle + Step Number + Name + Category -->
+                                                        <!-- Left: Drag Handle + Tabular Step Number + Name -->
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                             <Path Data="{StaticResource IconDrag}"
-                                                                  Stroke="{StaticResource TextMutedBrush}"
-                                                                  StrokeThickness="2.2"
-                                                                  StrokeStartLineCap="Round"
-                                                                  Width="12" Height="14" Stretch="Uniform"
-                                                                  Margin="0,0,6,0"
+                                                                  Fill="{StaticResource TextInactiveBrush}"
+                                                                  Width="10" Height="14" Stretch="Uniform"
+                                                                  Margin="0,0,7,0"
                                                                   Cursor="SizeNS"
                                                                   ToolTip="按住拖曳調整計算順序" />
-                                                            <Border Background="#20FFFFFF"
-                                                                    CornerRadius="6"
+                                                            <Border Background="{DynamicResource PrimaryGradientBrush}"
+                                                                    CornerRadius="0"
                                                                     MinWidth="20" Height="20"
                                                                     Padding="5,0"
-                                                                    Margin="0,0,7,0">
+                                                                    Margin="0,0,8,0">
                                                                 <TextBlock Text="{Binding StepIndex}"
                                                                            FontSize="10.5"
                                                                            FontWeight="Bold"
                                                                            FontFamily="{StaticResource MonoFontFamily}"
-                                                                           Foreground="#E2E8F0"
+                                                                           Foreground="{DynamicResource PrimaryCtaFgBrush}"
                                                                            HorizontalAlignment="Center"
                                                                            VerticalAlignment="Center" />
                                                             </Border>
                                                             <TextBlock Text="{Binding DisplayName}"
                                                                        FontSize="13"
-                                                                       FontWeight="SemiBold"
+                                                                       FontWeight="Bold"
+                                                                       Foreground="{StaticResource TextPrimaryBrush}"
                                                                        VerticalAlignment="Center"
                                                                        TextTrimming="CharacterEllipsis"
                                                                        MaxWidth="170" />
                                                         </StackPanel>
                                                     </DockPanel>
 
-                                                    <!-- Sub-header: Input Source Toggle + Category + Enable Switch -->
+                                                    <!-- Sub-header: Input Source Toggle + Editorial Status Tag + Enable Switch -->
                                                     <DockPanel Margin="0,0,0,6">
                                                         <ToggleButton DockPanel.Dock="Right"
                                                                       Style="{StaticResource SwitchToggleStyle}"
@@ -1101,150 +1157,143 @@
                                                                       VerticalAlignment="Center"
                                                                       ToolTip="啟用 / 停用此 Feature" />
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                            <!-- Input Source Icon Toggle -->
+                                                            <!-- Input Source Toggle -->
                                                             <ToggleButton Style="{StaticResource InputSourceToggleStyle}"
                                                                           IsChecked="{Binding IsOriginalInput, Mode=TwoWay}"
                                                                           ToolTip="{Binding InputSourceTooltip}"
-                                                                          Margin="0,0,7,0" />
-                                                            <!-- Category Pill -->
-                                                            <Border Background="#18FFFFFF"
-                                                                    BorderBrush="#20FFFFFF"
-                                                                    BorderThickness="1"
-                                                                    CornerRadius="6"
-                                                                    Padding="6,2"
-                                                                    VerticalAlignment="Center">
-                                                                <TextBlock Text="{Binding CategoryBadge}"
-                                                                           FontSize="10"
-                                                                           FontWeight="Medium"
-                                                                           Foreground="{Binding IsBuiltIn, Converter={StaticResource CategoryBrush}}" />
-                                                            </Border>
+                                                                          Margin="0,0,8,0" />
+                                                            <!-- Category Status Tag (5x5 white square + 10px uppercase 0.08em) -->
+                                                            <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                                                            Background="#0A0A0A"
+                                                                            BorderBrush="{StaticResource BorderSubtleBrush}"
+                                                                            BorderThickness="1"
+                                                                            Padding="7,3"
+                                                                            Foreground="{Binding IsBuiltIn, Converter={StaticResource CategoryBrush}}"
+                                                                            Content="{Binding CategoryBadge}" />
                                                         </StackPanel>
                                                     </DockPanel>
 
                                                     <!-- Divider -->
-                                                    <Rectangle Height="1" Fill="#14FFFFFF" Margin="0,2,0,4"
+                                                    <Rectangle Height="1"
+                                                               Fill="{StaticResource BorderSubtleBrush}"
+                                                               Margin="0,3,0,4"
                                                                Visibility="{Binding HasParameters, Converter={StaticResource BoolToVis}}" />
 
                                                     <!-- Auto-Generated Parameters -->
                                                     <ItemsControl ItemsSource="{Binding Parameters}"
                                                                   ItemTemplate="{StaticResource FeatureParamTemplate}" />
 
-                                                    <!-- Inline Compile Error Banner -->
-                                                    <Border Background="#28FB7185"
-                                                            BorderBrush="#66FB7185"
+                                                    <!-- Inline Compile Error Banner (High-Contrast Monochrome Editorial Frame) -->
+                                                    <Border Background="#0A0A0A"
+                                                            BorderBrush="{StaticResource TextPrimaryBrush}"
                                                             BorderThickness="1"
-                                                            CornerRadius="8"
-                                                            Padding="8,6"
-                                                            Margin="0,6,0,0"
+                                                            CornerRadius="0"
+                                                            Padding="9,7"
+                                                            Margin="0,8,0,0"
                                                             Visibility="{Binding HasCompileError, Converter={StaticResource BoolToVis}}">
-                                                        <TextBlock Text="{Binding CompileError}"
-                                                                   FontFamily="{StaticResource MonoFontFamily}"
-                                                                   FontSize="10.5"
-                                                                   Foreground="#FDA4AF"
-                                                                   TextWrapping="Wrap" />
+                                                        <StackPanel>
+                                                            <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                                                            Content="COMPILE ERROR · 編譯錯誤"
+                                                                            Margin="0,0,0,5" />
+                                                            <TextBlock Text="{Binding CompileError}"
+                                                                       FontFamily="{StaticResource MonoFontFamily}"
+                                                                       FontSize="10.5"
+                                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                                       TextWrapping="Wrap" />
+                                                        </StackPanel>
                                                     </Border>
                                                 </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
 
-                            <!-- Empty Stack Hint -->
-                            <StackPanel HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        IsHitTestVisible="False"
-                                        Visibility="{Binding HasFeatures, Converter={StaticResource InverseBoolToVis}}">
-                                <TextBlock Text="管線中尚無任何 Feature"
-                                           Foreground="{StaticResource TextSecondaryBrush}"
-                                           FontSize="13"
-                                           HorizontalAlignment="Center" />
-                                <TextBlock Text="點擊右上角「+ 新增 Feature」開始調整"
-                                           Foreground="{StaticResource TextMutedBrush}"
-                                           FontSize="11.5"
-                                           HorizontalAlignment="Center"
-                                           Margin="0,5,0,0" />
-                            </StackPanel>
+                        <!-- Empty Stack Hint -->
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    IsHitTestVisible="False"
+                                    Visibility="{Binding HasFeatures, Converter={StaticResource InverseBoolToVis}}">
+                            <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                            Foreground="{StaticResource TextInactiveBrush}"
+                                            Content="EMPTY PIPELINE · 尚無任何 FEATURE"
+                                            HorizontalAlignment="Center" />
+                            <TextBlock Text="點擊右上角「+ 新增 Feature」開始調整"
+                                       Foreground="{StaticResource TextInactiveBrush}"
+                                       FontSize="11.5"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,6,0,0" />
+                        </StackPanel>
 
-                            <!-- Drag Drop Insertion Indicator Line -->
-                            <Canvas IsHitTestVisible="False" x:Name="DropIndicatorCanvas">
-                                <Border x:Name="DropIndicatorLine"
-                                        Height="3"
-                                        CornerRadius="1.5"
-                                        Background="{DynamicResource AccentCyanBrush}"
-                                        Effect="{DynamicResource AccentGlow}"
-                                        Visibility="Collapsed" />
-                            </Canvas>
-                        </Grid>
+                        <!-- Sharp Drag Drop Insertion Indicator Line -->
+                        <Canvas IsHitTestVisible="False" x:Name="DropIndicatorCanvas">
+                            <Border x:Name="DropIndicatorLine"
+                                    Height="2"
+                                    CornerRadius="0"
+                                    Background="{StaticResource TextPrimaryBrush}"
+                                    Visibility="Collapsed" />
+                        </Canvas>
                     </Grid>
-                </Border>
-            </Grid>
-
-            <!-- =========================================================
-                 REGION 4: BOTTOM STATUS BAR (資訊列)
-                 ========================================================= -->
-            <Border Grid.Row="4"
-                    Background="{DynamicResource GlassPanelBrush}"
-                    BorderBrush="{StaticResource GlassBorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="10"
-                    Padding="14,0">
-                <DockPanel VerticalAlignment="Center">
-                    <!-- Left: Version Number -->
-                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Ellipse Width="6.5" Height="6.5" Fill="{DynamicResource AccentCyanBrush}" Margin="0,0,8,0" />
-                        <TextBlock Text="Kitsune"
-                                   FontSize="11.5"
-                                   FontWeight="SemiBold"
-                                   Foreground="{StaticResource TextPrimaryBrush}" />
-                        <TextBlock Text="{Binding AppVersion}"
-                                   FontSize="11.5"
-                                   FontFamily="{StaticResource MonoFontFamily}"
-                                   Foreground="{DynamicResource AccentCyanBrush}"
-                                   Margin="6,0,0,0" />
-                        <Rectangle Width="1" Height="13" Fill="#22FFFFFF" Margin="12,0" />
-                        <TextBlock Text="{Binding StatusMessage}"
-                                   FontSize="11"
-                                   Foreground="{StaticResource TextSecondaryBrush}" />
-                    </StackPanel>
-
-                    <!-- Right: Engine + Render Time + Hot-Reload Indicator -->
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding ResolutionText}"
-                                   FontSize="11"
-                                   FontFamily="{StaticResource MonoFontFamily}"
-                                   Foreground="{StaticResource TextSecondaryBrush}" />
-                        <Rectangle Width="1" Height="13" Fill="#22FFFFFF" Margin="10,0" />
-                        <TextBlock Text="{Binding RenderTimeText}"
-                                   FontSize="11"
-                                   FontFamily="{StaticResource MonoFontFamily}"
-                                   Foreground="{StaticResource TextSecondaryBrush}" />
-                        <Rectangle Width="1" Height="13" Fill="#22FFFFFF" Margin="10,0" />
-                        <TextBlock Text="{Binding EngineBadgeText}"
-                                   FontSize="11"
-                                   FontFamily="{StaticResource MonoFontFamily}"
-                                   Foreground="#BAE6FD" />
-                        <Rectangle Width="1" Height="13" Fill="#22FFFFFF" Margin="10,0" />
-                        <Ellipse Width="6" Height="6" Margin="0,0,6,0">
-                            <Ellipse.Style>
-                                <Style TargetType="Ellipse">
-                                    <Setter Property="Fill" Value="{StaticResource AccentEmeraldBrush}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding HotReloadHasError}" Value="True">
-                                            <Setter Property="Fill" Value="{StaticResource AccentDangerBrush}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Ellipse.Style>
-                        </Ellipse>
-                        <TextBlock Text="{Binding HotReloadStatusText}"
-                                   FontSize="11"
-                                   Foreground="{StaticResource TextSecondaryBrush}" />
-                    </StackPanel>
-
-                    <Grid />
-                </DockPanel>
+                </Grid>
             </Border>
         </Grid>
+
+        <!-- =========================================================
+             REGION 5: BOTTOM STATUS BAR (資訊列)
+             ========================================================= -->
+        <Border Grid.Row="4"
+                Background="{DynamicResource GlassPanelBrush}"
+                BorderBrush="{StaticResource BorderStandardBrush}"
+                BorderThickness="1"
+                CornerRadius="0"
+                Padding="14,0">
+            <DockPanel VerticalAlignment="Center">
+                <!-- Left: Editorial Status Badge + App Version + Status Message -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                    Foreground="{StaticResource TextPrimaryBrush}"
+                                    Content="KITSUNE" />
+                    <TextBlock Text="{Binding AppVersion}"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               FontFamily="{StaticResource MonoFontFamily}"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="6,0,0,0" />
+                    <Rectangle Width="1" Height="13" Fill="{StaticResource BorderSubtleBrush}" Margin="12,0" />
+                    <TextBlock Text="{Binding StatusMessage}"
+                               FontSize="11"
+                               Foreground="{StaticResource TextCaptionBrush}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Right: Tabular Resolution & Render Time + Editorial Engine & Hot-Reload Status Tags -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ResolutionText}"
+                               FontSize="11"
+                               FontFamily="{StaticResource MonoFontFamily}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               VerticalAlignment="Center" />
+                    <Rectangle Width="1" Height="13" Fill="{StaticResource BorderSubtleBrush}" Margin="10,0" />
+                    <TextBlock Text="{Binding RenderTimeText}"
+                               FontSize="11"
+                               FontFamily="{StaticResource MonoFontFamily}"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               VerticalAlignment="Center" />
+                    <Rectangle Width="1" Height="13" Fill="{StaticResource BorderSubtleBrush}" Margin="10,0" />
+                    <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Content="{Binding EngineBadgeText}" />
+                    <Rectangle Width="1" Height="13" Fill="{StaticResource BorderSubtleBrush}" Margin="10,0" />
+                    <ContentControl Style="{StaticResource EditorialStatusBadgeStyle}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Content="{Binding HotReloadStatusText}" />
+                </StackPanel>
+
+                <Grid />
+            </DockPanel>
+        </Border>
     </Grid>
 </Window>

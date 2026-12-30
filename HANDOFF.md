@@ -1,6 +1,6 @@
 # Kitsune 開發交接文件（原名 ColorGrade｜Antigravity / 跨筆電遷移）
 
-> 最後更新：2026-12-30｜目前版本：**`v0.1.7`**
+> 最後更新：2026-12-30｜目前版本：**`v0.1.8`**
 
 ---
 
@@ -9,12 +9,12 @@
 * **技術棧**：`.NET 8 (C# WPF)` 純 Windows 原生桌面執行檔 + `Direct3D 11 (Vortice.Direct3D11 3.6.2)` + 原生 HLSL（Windows 內建 `d3dcompiler_47.dll`，`ps_5_0` / `vs_5_0`）。
 * **方案結構（`Kitsune.sln`）**：
   * `src/Kitsune.Core/`：D3D11 渲染引擎、HLSL `@feature` JSON 解析、`cbuffer` 16-byte 打包器、共通函式庫注入、Hot-Reload 倉儲、WIC 影像 I/O、色彩分析引擎（直方圖／波形／RGB Parade／向量示波器／統計）。
-  * `src/Kitsune.App/`：Antigravity 深色毛玻璃 WPF 介面（編譯產物為 `Kitsune.exe`）。
+  * `src/Kitsune.App/`：Swiss Editorial Dark Monochrome（瑞士極簡黑白編輯風）零圓角高對比 WPF 介面（編譯產物為 `Kitsune.exe`）。
   * `tests/Kitsune.Core.Tests/`：xUnit 單元測試與真實 D3D11 GPU 整合測試（目前 **33 / 33 通過**）。
 * **規格與參考圖**：
   * `ToolDesc.md`（Single Source of Truth，所有調整與確認架構紀錄於此）
   * `image-1.png`（最新五區塊排版參考：`工具列`｜`讀取影像區塊`｜`色彩分析區塊`｜`Feature區塊`｜`資訊列`）
-  * `Directory.Build.props`（唯一版本號來源，目前 `0.1.7`）
+  * `Directory.Build.props`（唯一版本號來源，目前 `0.1.8`）
 
 ---
 
@@ -35,8 +35,8 @@
    * `FileSystemWatcher` 監聽 `*.*` 並於 C# 過濾副檔名（以 `File.Exists` 判斷避免原子暫存檔覆寫誤判刪除），另含 **500ms 輪詢備援** 與手動「更新影像」按鈕（快捷鍵 **`F5`**）。
 5. **色彩管線現況**：
    * WIC 讀取後目前統一轉為 8-bit `Bgra32`（支援 EXIF 旋轉、CMYK、ICC Profile、`MemoryStream` 避免鎖檔與 JPEG 延遲讀取問題）→ 上傳 GPU 後轉 **Linear `R16G16B16A16_Float`（RGBA16F）** Ping-Pong 計算 → 顯示與存檔前再轉回 8-bit sRGB。
-6. **UI 主題與參數互動**：
-   * 全介面主題畫筆皆使用 `DynamicResource`，支援工具列「配色」即時調整整體色調與按鈕漸層顏色。
+6. **UI 主題與參數互動（v0.1.8 Swiss Editorial Dark Monochrome）**：
+   * 全面採用瑞士極簡黑白編輯風：零圓角（`0px`）、禁止漸層／毛玻璃／霓虹發光，主背景 `#0A0A0A`、次級卡片 `#121216`、選中列 `#202028`、浮層與彈窗 `1px solid #52525B` 配 `6px 6px 0px #000000` 硬邊偏移黑影、主按鈕 `#FAFAFA` 反白底配 `#0A0A0A` 粗體字、次按鈕 Hover 直接反白、狀態標籤全大寫 `10px` + `0.08em` 字距 + 左側 `5×5` 實心白方點、主標題下方 `44×2` 白線 + `5×5` 空心方塊、活躍項目左側 `3px` 白指示條、所有數值啟用 `tabular-nums`。
    * 所有 Feature 參數（`float` / `int` / `color` Hex & RGB / `vec2` / `vec3`）皆支援直接輸入數值（`Enter` 套用、`Esc` 還原、離焦夾限）。
 
 ---
@@ -98,7 +98,7 @@ dotnet run --project src/Kitsune.App/Kitsune.App.csproj
 
 在新筆電開啟此 Repo 後，可直接貼上以下內容給 Antigravity：
 
-> 請先閱讀 `ToolDesc.md` 與 `HANDOFF.md` 掌握目前 Kitsune v0.1.7 的架構與規範（注意：單一版本來源在 `Directory.Build.props`、不修改使用者 `Process(uv)` 程式碼、每次對話一個 commit、每次變更同步更新 Notion 頁面），確認完畢後等我指示下一步調整。
+> 請先閱讀 `ToolDesc.md` 與 `HANDOFF.md` 掌握目前 Kitsune v0.1.8 的架構與規範（注意：單一版本來源在 `Directory.Build.props`、不修改使用者 `Process(uv)` 程式碼、UI 嚴守 Swiss Editorial Dark Monochrome 零圓角無漸層規範、每次對話一個 commit、每次變更同步更新 Notion 頁面），確認完畢後等我指示下一步調整。
 
 ### 後續可選擴充方向
 * **高位元輸入支援**：升級 `ImageFileService` 與 `D3D11PipelineEngine.SetSourceImage` 以保留 16-bit PNG / TIFF 或 EXR 浮點輸入精度（避免大拉曝光時產生色階斷層）。

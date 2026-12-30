@@ -6,8 +6,8 @@
 * **架構原則**：所有內建與自定義功能皆以模組化的「Feature」呈現，便於後續擴充與維護。
 
 ## 2. UI/UX 設計與排版
-* **視覺風格**：整體採用 Antigravity 風格的深色主題（Dark Theme）。
-* **元件質感**：按鈕與互動元件參考現代主流 App 設計語言（結合漸層、流體感、毛玻璃 Glassmorphism 效果）。
+* **視覺風格**：採用 **Swiss Editorial Dark Monochrome（瑞士極簡黑白編輯風）** 深色模式（Dark Editorial Minimalism），強調銳利幾何秩序與高對比印刷排版感。
+* **元件質感與幾何規範**：全介面強制零圓角（`border-radius: 0px`），禁止漸層背景、毛玻璃模糊與霓虹發光；浮層與彈窗採用 `1px solid #52525B` 外框搭配 `6px 6px 0px #000000` 硬邊偏移黑影；主按鈕採 `#FAFAFA` 反白底配 `#0A0A0A` 粗體字，次按鈕 Hover 直接反轉為白底黑字，所有數值啟用 `tabular-nums`。
 * **畫面佈局**：請嚴格參考附件圖片排版：
   ![alt text](image-1.png)
 
@@ -116,3 +116,19 @@
   * **方案、專案與目錄結構**：`ColorGrade.sln` 更名為 [Kitsune.sln](Kitsune.sln)，子專案與目錄全面更名為 `src/Kitsune.Core`、`src/Kitsune.App`、`tests/Kitsune.Core.Tests`，輸出執行檔更名為 `Kitsune.exe`。
   * **程式碼、介面與設定路徑**：全方案 C# / XAML 命名空間統一改為 `Kitsune.*`，更新視窗標題、預設另存檔名（`Kitsune_Output.png`）、HLSL 包裝器內部緩衝區填充欄位前綴，以及本機設定路徑改為 `%LocalAppData%\Kitsune\settings.json`。
   * **GitHub 與文檔同步**：GitHub 遠端儲存庫更名為 `JingWen-GameMkrPro/Kitsune`，同步更新本文件、[HANDOFF.md](HANDOFF.md) 及 Notion 專案頁面（[【Proj.】Kitsune](https://app.notion.com/p/446b9e0d4f1180558804fe119f67625e)）。
+
+## v0.1.8 調整（已完成）
+* **版本號自動遞增**：[Directory.Build.props](Directory.Build.props) 更新為 `v0.1.8`。
+* **全面翻新美術風格為 Swiss Editorial Dark Monochrome（瑞士極簡黑白編輯風）**：
+  * **色彩系統（純平面單色、零透明度毛玻璃）**：
+    * 主背景 `#0A0A0A`，次級浮層／卡片 `#121216`，選中高亮列 `#202028`。
+    * 結構線與邊框：`#27272A`（淡）、`#3F3F46`（標準）、`#52525B`（彈窗／浮層）。
+    * 文字層級：`#FAFAFA`（主）、`#D4D4D8`（副）、`#A1A1AA`（說明）、`#71717A`（非活躍）；色彩分析圖表底色與亮度直方圖／亮度波形同步改為中性黑白灰階。
+    * [AppSettingsService.cs](src/Kitsune.App/Services/AppSettingsService.cs) 與 [ThemeManager.cs](src/Kitsune.App/Services/ThemeManager.cs) 新增 `ThemeSchemaVersion = 2` 自動遷移機制，舊版漸層設定啟動時自動升級為標準瑞士極簡黑白，且配色面板全面改為純平面無漸層調色。
+  * **幾何與硬邊偏移陰影**：
+    * 全介面控制項、卡片、示波器外框與 Windows 11 DWM 視窗外框（[WindowBackdropHelper.cs](src/Kitsune.App/Helpers/WindowBackdropHelper.cs) `DWMWCP_DONOTROUND` + `DWMSBT_NONE`）強制零圓角（`0px`），全面移除漸層背景、Mica 毛玻璃模糊與霓虹發光。
+    * 所有浮層、空狀態卡片、像素檢視 HUD、ToolTip 與彈窗區塊統一採用 `1px solid #52525B` 外框搭配幾何硬邊偏移黑影（`6px 6px 0px #000000`，保留 WPF ClearType 文字銳利度）。
+  * **互動與排版元件語彙**：
+    * 主按鈕（Primary CTA）採高對比反白設計（`#FAFAFA` 底＋`#0A0A0A` 粗體字）；次按鈕與圖示按鈕採 `#121216` 底配 `1px` `#3F3F46` 邊框，Hover 時連同向量圖示直接反轉為白底黑字。
+    * 新增自訂控制項 [TrackedText.cs](src/Kitsune.App/Controls/TrackedText.cs) 與 `EditorialStatusBadgeStyle`，所有狀態標籤皆為全大寫 `10px`、精準 `letter-spacing: 0.08em` 並於左側附 `5px × 5px` 實心白方點。
+    * 各區塊與彈窗主標題下方皆配置 `44px × 2px` 實心白線＋`5px × 5px` 空心方塊視覺裝飾（`EditorialSectionRuleStyle`）；活躍 Feature 卡片與選中列表項目左側加上 `3px` 實心白指示條；全介面數值全面啟用 OpenType `tabular-nums`（`Typography.NumeralAlignment="Tabular"`）。

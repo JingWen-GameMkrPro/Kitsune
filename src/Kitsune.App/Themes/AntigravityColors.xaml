@@ -1,123 +1,122 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Core Antigravity Obsidian Dark Palette -->
-    <Color x:Key="BgObsidianColor">#090B11</Color>
-    <Color x:Key="BgDeepGlowColor">#111829</Color>
-    <Color x:Key="GlassPanelColor">#D8121622</Color>
-    <Color x:Key="GlassPanelElevatedColor">#E6181D2D</Color>
-    <Color x:Key="GlassCardColor">#CC1A2033</Color>
-    <Color x:Key="GlassCardHoverColor">#E0222940</Color>
+    <!-- ===================================================================
+         SWISS EDITORIAL DARK MONOCHROME DESIGN TOKENS (v0.1.8)
+         Zero Gradients · Zero Glassmorphism · High-Contrast Print Hierarchy
+         =================================================================== -->
 
-    <Color x:Key="BorderHairlineColor">#26FFFFFF</Color>
-    <Color x:Key="BorderSubtleColor">#14FFFFFF</Color>
-    <Color x:Key="BorderStrongColor">#44FFFFFF</Color>
+    <!-- Surface Palette -->
+    <Color x:Key="BgPrimaryColor">#0A0A0A</Color>
+    <Color x:Key="SurfaceSecondaryColor">#121216</Color>
+    <Color x:Key="SurfaceSelectedColor">#202028</Color>
+    <Color x:Key="ShadowHardBlackColor">#000000</Color>
 
-    <Color x:Key="TextPrimaryColor">#F1F5F9</Color>
-    <Color x:Key="TextSecondaryColor">#94A3B8</Color>
-    <Color x:Key="TextMutedColor">#64748B</Color>
+    <!-- Backwards-compatible color keys -->
+    <Color x:Key="BgObsidianColor">#0A0A0A</Color>
+    <Color x:Key="GlassPanelColor">#121216</Color>
+    <Color x:Key="GlassPanelElevatedColor">#121216</Color>
+    <Color x:Key="GlassCardColor">#121216</Color>
+    <Color x:Key="GlassCardHoverColor">#202028</Color>
 
-    <!-- Luminous Fluid Accents -->
-    <Color x:Key="AccentCyanColor">#38BDF8</Color>
-    <Color x:Key="AccentIndigoColor">#6366F1</Color>
-    <Color x:Key="AccentVioletColor">#A78BFA</Color>
-    <Color x:Key="AccentAmberColor">#F59E0B</Color>
-    <Color x:Key="AccentEmeraldColor">#34D399</Color>
-    <Color x:Key="AccentDangerColor">#FB7185</Color>
+    <!-- Structural Lines & Borders -->
+    <Color x:Key="BorderSubtleColor">#27272A</Color>
+    <Color x:Key="BorderStandardColor">#3F3F46</Color>
+    <Color x:Key="BorderFloatingColor">#52525B</Color>
+    <Color x:Key="BorderHairlineColor">#27272A</Color>
+    <Color x:Key="BorderStrongColor">#52525B</Color>
 
-    <!-- Solid Brushes -->
-    <SolidColorBrush x:Key="BgObsidianBrush" Color="{StaticResource BgObsidianColor}" />
-    <SolidColorBrush x:Key="GlassPanelBrush" Color="{StaticResource GlassPanelColor}" />
-    <SolidColorBrush x:Key="GlassPanelElevatedBrush" Color="{StaticResource GlassPanelElevatedColor}" />
-    <SolidColorBrush x:Key="GlassCardBrush" Color="{StaticResource GlassCardColor}" />
-    <SolidColorBrush x:Key="GlassCardHoverBrush" Color="{StaticResource GlassCardHoverColor}" />
+    <!-- Typography Hierarchy -->
+    <Color x:Key="TextPrimaryColor">#FAFAFA</Color>
+    <Color x:Key="TextSecondaryColor">#D4D4D8</Color>
+    <Color x:Key="TextCaptionColor">#A1A1AA</Color>
+    <Color x:Key="TextMutedColor">#A1A1AA</Color>
+    <Color x:Key="TextInactiveColor">#71717A</Color>
 
+    <!-- Monochrome Editorial Accents -->
+    <Color x:Key="AccentCyanColor">#FAFAFA</Color>
+    <Color x:Key="AccentIndigoColor">#D4D4D8</Color>
+    <Color x:Key="AccentVioletColor">#D4D4D8</Color>
+    <Color x:Key="AccentAmberColor">#FAFAFA</Color>
+    <Color x:Key="AccentEmeraldColor">#FAFAFA</Color>
+    <Color x:Key="AccentDangerColor">#FAFAFA</Color>
+
+    <!-- Flat Solid Surface Brushes -->
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource BgPrimaryColor}" />
+    <SolidColorBrush x:Key="BgPrimaryBrush" Color="{StaticResource BgPrimaryColor}" />
+    <SolidColorBrush x:Key="BgObsidianBrush" Color="{StaticResource BgPrimaryColor}" />
+
+    <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="{StaticResource SurfaceSecondaryColor}" />
+    <SolidColorBrush x:Key="GlassPanelBrush" Color="{StaticResource SurfaceSecondaryColor}" />
+    <SolidColorBrush x:Key="GlassPanelElevatedBrush" Color="{StaticResource SurfaceSecondaryColor}" />
+    <SolidColorBrush x:Key="GlassCardBrush" Color="{StaticResource SurfaceSecondaryColor}" />
+    <SolidColorBrush x:Key="CardSurfaceBrush" Color="{StaticResource SurfaceSecondaryColor}" />
+
+    <SolidColorBrush x:Key="SurfaceSelectedBrush" Color="{StaticResource SurfaceSelectedColor}" />
+    <SolidColorBrush x:Key="GlassCardHoverBrush" Color="{StaticResource SurfaceSelectedColor}" />
+
+    <!-- Ambient Glows Disabled (Strictly Flat Monochrome) -->
+    <SolidColorBrush x:Key="AmbientGlowTopLeft" Color="Transparent" />
+    <SolidColorBrush x:Key="AmbientGlowBottomRight" Color="Transparent" />
+
+    <!-- Structural Border Brushes -->
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}" />
+    <SolidColorBrush x:Key="BorderHairlineBrush" Color="{StaticResource BorderSubtleColor}" />
+    <SolidColorBrush x:Key="BorderStandardBrush" Color="{StaticResource BorderStandardColor}" />
+    <SolidColorBrush x:Key="GlassBorderBrush" Color="{StaticResource BorderStandardColor}" />
+    <SolidColorBrush x:Key="BorderFloatingBrush" Color="{StaticResource BorderFloatingColor}" />
+
+    <!-- Typography Brushes -->
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="TextCaptionBrush" Color="{StaticResource TextCaptionColor}" />
     <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
+    <SolidColorBrush x:Key="TextInactiveBrush" Color="{StaticResource TextInactiveColor}" />
 
-    <SolidColorBrush x:Key="AccentCyanBrush" Color="{StaticResource AccentCyanColor}" />
-    <SolidColorBrush x:Key="AccentIndigoBrush" Color="{StaticResource AccentIndigoColor}" />
-    <SolidColorBrush x:Key="AccentVioletBrush" Color="{StaticResource AccentVioletColor}" />
-    <SolidColorBrush x:Key="AccentAmberBrush" Color="{StaticResource AccentAmberColor}" />
-    <SolidColorBrush x:Key="AccentEmeraldBrush" Color="{StaticResource AccentEmeraldColor}" />
-    <SolidColorBrush x:Key="AccentDangerBrush" Color="{StaticResource AccentDangerColor}" />
+    <!-- High-Contrast Primary CTA & Control Fill Brushes -->
+    <SolidColorBrush x:Key="PrimaryCtaBgBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="PrimaryCtaFgBrush" Color="#0A0A0A" />
+    <SolidColorBrush x:Key="PrimaryGradientBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="PrimaryGradientHoverBrush" Color="#D4D4D8" />
+    <SolidColorBrush x:Key="SliderActiveFillBrush" Color="#FAFAFA" />
 
-    <SolidColorBrush x:Key="BorderHairlineBrush" Color="{StaticResource BorderHairlineColor}" />
-    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}" />
+    <SolidColorBrush x:Key="AccentCyanBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="AccentIndigoBrush" Color="#D4D4D8" />
+    <SolidColorBrush x:Key="AccentVioletBrush" Color="#D4D4D8" />
+    <SolidColorBrush x:Key="AccentAmberBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="AccentEmeraldBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="AccentDangerBrush" Color="#FAFAFA" />
 
-    <!-- Fluid Gradient Brushes -->
-    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#080A10" Offset="0.0" />
-        <GradientStop Color="#0C1120" Offset="0.52" />
-        <GradientStop Color="#090C16" Offset="1.0" />
-    </LinearGradientBrush>
-
-    <RadialGradientBrush x:Key="AmbientGlowTopLeft" Center="0.1,0.0" RadiusX="0.65" RadiusY="0.55">
-        <GradientStop Color="#2238BDF8" Offset="0.0" />
-        <GradientStop Color="#00090B11" Offset="1.0" />
-    </RadialGradientBrush>
-
-    <RadialGradientBrush x:Key="AmbientGlowBottomRight" Center="0.92,0.95" RadiusX="0.55" RadiusY="0.55">
-        <GradientStop Color="#228B5CF6" Offset="0.0" />
-        <GradientStop Color="#00090B11" Offset="1.0" />
-    </RadialGradientBrush>
-
-    <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#2EFFFFFF" Offset="0.0" />
-        <GradientStop Color="#12FFFFFF" Offset="0.45" />
-        <GradientStop Color="#0CFFFFFF" Offset="1.0" />
-    </LinearGradientBrush>
-
-    <LinearGradientBrush x:Key="PrimaryGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#38BDF8" Offset="0.0" />
-        <GradientStop Color="#6366F1" Offset="0.55" />
-        <GradientStop Color="#8B5CF6" Offset="1.0" />
-    </LinearGradientBrush>
-
-    <LinearGradientBrush x:Key="PrimaryGradientHoverBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#60D1FF" Offset="0.0" />
-        <GradientStop Color="#818CF8" Offset="0.55" />
-        <GradientStop Color="#A78BFA" Offset="1.0" />
-    </LinearGradientBrush>
-
-    <LinearGradientBrush x:Key="CardSurfaceBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#DF1E253B" Offset="0.0" />
-        <GradientStop Color="#D4151B2C" Offset="1.0" />
-    </LinearGradientBrush>
-
-    <LinearGradientBrush x:Key="SliderActiveFillBrush" StartPoint="0,0.5" EndPoint="1,0.5">
-        <GradientStop Color="#38BDF8" Offset="0.0" />
-        <GradientStop Color="#818CF8" Offset="1.0" />
-    </LinearGradientBrush>
-
-    <!-- Soft Glass Shadow -->
-    <DropShadowEffect x:Key="PanelShadow" Color="#000000" BlurRadius="22" ShadowDepth="6" Opacity="0.42" />
-    <DropShadowEffect x:Key="CardShadow" Color="#000000" BlurRadius="14" ShadowDepth="3" Opacity="0.32" />
-    <DropShadowEffect x:Key="AccentGlow" Color="#38BDF8" BlurRadius="16" ShadowDepth="0" Opacity="0.38" />
+    <!-- Hard-Edge Offset Shadow (box-shadow: 6px 6px 0px #000000 -> Direction 315°, Depth 6*sqrt(2) ≈ 8.485, Blur 0) -->
+    <DropShadowEffect x:Key="HardOffsetShadowEffect"
+                      Color="#000000"
+                      BlurRadius="0"
+                      Direction="315"
+                      ShadowDepth="8.485"
+                      Opacity="1.0" />
 
     <!-- Fonts -->
     <FontFamily x:Key="AppFontFamily">Segoe UI Variable Text, Microsoft JhengHei UI, Segoe UI</FontFamily>
-    <FontFamily x:Key="MonoFontFamily">Cascadia Code, Consolas, Courier New</FontFamily>
+    <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Cascadia Code, Consolas, Courier New</FontFamily>
 
-    <!-- Vector Icons -->
-    <Geometry x:Key="IconOpen">M4,4 L9,4 L11,6 L20,6 C21.1,6 22,6.9 22,8 L22,18 C22,19.1 21.1,20 20,20 L4,20 C2.9,20 2,19.1 2,18 L2,6 C2,4.9 2.9,4 4,4 Z</Geometry>
-    <Geometry x:Key="IconSave">M17,3 L5,3 C3.9,3 3,3.9 3,5 L3,19 C3,20.1 3.9,21 5,21 L19,21 C20.1,21 21,20.1 21,19 L21,7 L17,3 Z M12,19 C10.3,19 9,17.7 9,16 C9,14.3 10.3,13 12,13 C13.7,13 15,14.3 15,16 C15,17.7 13.7,19 12,19 Z M15,9 L5,9 L5,5 L15,5 L15,9 Z</Geometry>
-    <Geometry x:Key="IconSaveAs">M17,3 L5,3 C3.9,3 3,3.9 3,5 L3,19 C3,20.1 3.9,21 5,21 L12,21 L12,19 L5,19 L5,5 L15,5 L15,9 L5,9 L5,11 L17,11 L17,7.5 L19,9.5 L19,12 L21,12 L21,7 L17,3 Z M14,19 L14,21 L16.2,21 L21.4,15.8 L19.2,13.6 L14,19 Z</Geometry>
-    <Geometry x:Key="IconPlus">M11,5 L13,5 L13,11 L19,11 L19,13 L13,13 L13,19 L11,19 L11,13 L5,13 L5,11 L11,11 Z</Geometry>
+    <!-- Sharp Geometric Vector Icons -->
+    <Geometry x:Key="IconOpen">M3,4 L9,4 L11,6 L21,6 L21,20 L3,20 Z</Geometry>
+    <Geometry x:Key="IconSave">M17,3 L3,3 L3,21 L21,21 L21,7 Z M12,19 A3,3 0 1,1 12.01,19 Z M15,9 L6,9 L6,5 L15,5 Z</Geometry>
+    <Geometry x:Key="IconSaveAs">M17,3 L3,3 L3,21 L12,21 L12,19 L5,19 L5,5 L15,5 L15,9 L6,9 L6,11 L17,11 L17,7.5 L19,9.5 L19,12 L21,12 L21,7 Z M14,19 L14,21 L16.2,21 L21.4,15.8 L19.2,13.6 Z</Geometry>
+    <Geometry x:Key="IconPlus">M11,4 L13,4 L13,11 L20,11 L20,13 L13,13 L13,20 L11,20 L11,13 L4,13 L4,11 L11,11 Z</Geometry>
     <Geometry x:Key="IconPipeDown">M12,3 L12,16 M7,11 L12,16 L17,11 M5,20 L19,20</Geometry>
-    <Geometry x:Key="IconOriginalImage">M4,5 C4,4.45 4.45,4 5,4 L19,4 C19.55,4 20,4.45 20,5 L20,19 C20,19.55 19.55,20 19,20 L5,20 C4.45,20 4,19.55 4,19 Z M6,16 L10,11 L13,14.5 L15.5,11.5 L18,16 Z</Geometry>
+    <Geometry x:Key="IconOriginalImage">M4,4 L20,4 L20,20 L4,20 Z M6,16 L10,11 L13,14.5 L15.5,11.5 L18,16 Z</Geometry>
     <Geometry x:Key="IconCode">M9,7 L4,12 L9,17 M15,7 L20,12 L15,17 M13,5 L11,19</Geometry>
     <Geometry x:Key="IconClose">M6,6 L18,18 M18,6 L6,18</Geometry>
-    <Geometry x:Key="IconDrag">M9,6 A1.2,1.2 0 1,1 9,6.01 M15,6 A1.2,1.2 0 1,1 15,6.01 M9,12 A1.2,1.2 0 1,1 9,12.01 M15,12 A1.2,1.2 0 1,1 15,12.01 M9,18 A1.2,1.2 0 1,1 9,18.01 M15,18 A1.2,1.2 0 1,1 15,18.01</Geometry>
+    <Geometry x:Key="IconDrag">M8,5 L10,5 L10,7 L8,7 Z M14,5 L16,5 L16,7 L14,7 Z M8,11 L10,11 L10,13 L8,13 Z M14,11 L16,11 L16,13 L14,13 Z M8,17 L10,17 L10,19 L8,19 Z M14,17 L16,17 L16,19 L14,19 Z</Geometry>
     <Geometry x:Key="IconReset">M4,12 A8,8 0 1,1 6.3,17.6 M4,12 L4,7 M4,12 L9,12</Geometry>
-    <Geometry x:Key="IconCompare">M12,3 L12,21 M8,7 L4,7 L4,17 L8,17 M16,7 L20,7 L20,17 L16,17</Geometry>
+    <Geometry x:Key="IconCompare">M12,3 L12,21 M8,6 L4,6 L4,18 L8,18 M16,6 L20,6 L20,18 L16,18</Geometry>
     <Geometry x:Key="IconEye">M2,12 C4.5,7.5 8,5.5 12,5.5 C16,5.5 19.5,7.5 22,12 C19.5,16.5 16,18.5 12,18.5 C8,18.5 4.5,16.5 2,12 Z M12,9 A3,3 0 1,1 11.99,9</Geometry>
-    <Geometry x:Key="IconSparkles">M12,3 L13.8,8.2 L19,10 L13.8,11.8 L12,17 L10.2,11.8 L5,10 L10.2,8.2 Z</Geometry>
-    <Geometry x:Key="IconPalette">M12,3 A9,9 0 1,0 21,12 C21,10.6 19.9,9.5 18.5,9.5 L16.2,9.5 C15.2,9.5 14.4,8.7 14.4,7.7 C14.4,7.3 14.6,6.8 14.8,6.5 C15.2,5.9 15.4,5.3 15.4,4.7 C15.4,3.7 13.9,3 12,3 Z M7.5,11 A1.3,1.3 0 1,1 7.5,11.01 M9.5,7 A1.3,1.3 0 1,1 9.5,7.01 M15,15.5 A1.3,1.3 0 1,1 15,15.51 M8.5,15.5 A1.3,1.3 0 1,1 8.5,15.51</Geometry>
-    <Geometry x:Key="IconExternalLink">M14,4 L20,4 L20,10 M20,4 L10,14 M10,6 L6,6 C4.9,6 4,6.9 4,8 L4,18 C4,19.1 4.9,20 6,20 L16,20 C17.1,20 18,19.1 18,18 L18,14</Geometry>
-    <Geometry x:Key="IconTemplate">M6,3 L14,3 L19,8 L19,20 C19,20.6 18.6,21 18,21 L6,21 C5.4,21 5,20.6 5,20 L5,4 C5,3.4 5.4,3 6,3 Z M14,3 L14,8 L19,8 M8,12 L16,12 M8,16 L13,16</Geometry>
-    <Geometry x:Key="IconLibrary">M4,6 C4,4.9 4.9,4 6,4 L10.5,4 C11.6,4 12,4.8 12,5.6 L12,19 C11.4,18.4 10.5,18 9.5,18 L5.5,18 C4.7,18 4,17.3 4,16.5 Z M20,6 C20,4.9 19.1,4 18,4 L13.5,4 C12.4,4 12,4.8 12,5.6 L12,19 C12.6,18.4 13.5,18 14.5,18 L18.5,18 C19.3,18 20,17.3 20,16.5 Z</Geometry>
+    <Geometry x:Key="IconSparkles">M4,4 L20,4 L20,20 L4,20 Z M8,8 L16,8 L16,16 L8,16 Z</Geometry>
+    <Geometry x:Key="IconPalette">M4,4 L20,4 L20,20 L4,20 Z M8,8 L12,8 L12,12 L8,12 Z M12,12 L16,12 L16,16 L12,16 Z</Geometry>
+    <Geometry x:Key="IconExternalLink">M14,4 L20,4 L20,10 M20,4 L10,14 M10,6 L4,6 L4,20 L18,20 L18,14</Geometry>
+    <Geometry x:Key="IconTemplate">M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M8,12 L16,12 M8,16 L13,16</Geometry>
+    <Geometry x:Key="IconLibrary">M4,4 L11,4 L11,20 L4,20 Z M13,4 L20,4 L20,20 L13,20 Z</Geometry>
     <Geometry x:Key="IconRefresh">M20,12 A8,8 0 1,1 17.6,6.3 M20,4 L20,9.5 L14.5,9.5</Geometry>
 
 </ResourceDictionary>

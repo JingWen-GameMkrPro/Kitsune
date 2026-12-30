@@ -17,7 +17,7 @@ public partial class ExternalEditorPickerDialog : Window
     public ExternalEditorPickerDialog(string targetFilePath, AppSettings settings)
     {
         InitializeComponent();
-        WindowBackdropHelper.ApplyDarkGlassFrame(this);
+        WindowBackdropHelper.ApplyDarkGlassFrame(this, isDialog: true);
         _settings = settings;
 
         TargetFileText.Text = $"檔案：{Path.GetFileName(targetFilePath)}  ({targetFilePath})";

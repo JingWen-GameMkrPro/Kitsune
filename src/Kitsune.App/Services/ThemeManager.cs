@@ -1,47 +1,44 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
-using System.Windows.Media.Effects;
 
 namespace Kitsune.App.Services;
 
 public sealed record ThemeTonePreset(
     string Id,
     string Name,
-    string BgTopLeftHex,
-    string BgMidHex,
-    string BgBottomRightHex,
-    string PanelHex,
-    string CardTopHex,
-    string CardBottomHex);
+    string PrimaryBgHex,
+    string SecondarySurfaceHex,
+    string SelectedRowHex);
 
 public sealed record ButtonAccentPreset(
     string Id,
     string Name,
-    string StartHex,
-    string MidHex,
-    string EndHex);
+    string PrimaryFillHex,
+    string PrimaryHoverHex,
+    string PrimaryForegroundHex);
 
 public static class ThemeManager
 {
     public const string CustomId = "custom";
 
+    // Swiss Editorial Dark Monochrome flat solid tone presets (zero gradients, zero translucency).
     public static IReadOnlyList<ThemeTonePreset> TonePresets { get; } = new[]
     {
-        new ThemeTonePreset("obsidian", "深邃藍黑", "#080A10", "#0C1120", "#090C16", "#D8121622", "#DF1E253B", "#D4151B2C"),
-        new ThemeTonePreset("carbon",   "純粹曜石", "#0A0A0C", "#111216", "#0B0C0F", "#D816171C", "#DF22242B", "#D4181A20"),
-        new ThemeTonePreset("nebula",   "極光深紫", "#0D0914", "#150E24", "#0C0916", "#D8181228", "#DF281D3E", "#D41A132B"),
-        new ThemeTonePreset("emerald",  "森林墨綠", "#07100E", "#0B1916", "#081210", "#D80F1E1B", "#DF18302B", "#D411221E"),
-        new ThemeTonePreset("slate",    "暖岩灰褐", "#12100E", "#1A1714", "#100E0C", "#D81F1C18", "#DF2E2924", "#D4211D19")
+        new ThemeTonePreset("swiss",    "瑞士極簡黑", "#0A0A0A", "#121216", "#202028"),
+        new ThemeTonePreset("ink",      "純黑深墨",   "#050505", "#0E0E10", "#1A1A1F"),
+        new ThemeTonePreset("graphite", "石墨鉛灰",   "#0E0E11", "#16161B", "#25252E"),
+        new ThemeTonePreset("paper",    "暖調紙墨",   "#0C0B0A", "#151412", "#24221F"),
+        new ThemeTonePreset("zinc",     "冷調鋅黑",   "#090A0C", "#111317", "#1E2128")
     };
 
+    // High-contrast flat editorial CTA presets (zero gradients, zero neon glow).
     public static IReadOnlyList<ButtonAccentPreset> AccentPresets { get; } = new[]
     {
-        new ButtonAccentPreset("aurora",  "極光青紫", "#38BDF8", "#6366F1", "#8B5CF6"),
-        new ButtonAccentPreset("rose",    "霓虹洋紅", "#FB7185", "#EC4899", "#A855F7"),
-        new ButtonAccentPreset("emerald", "翡翠青綠", "#2DD4BF", "#10B981", "#0EA5E9"),
-        new ButtonAccentPreset("amber",   "琥珀鎏金", "#FBBF24", "#F59E0B", "#EF4444"),
-        new ButtonAccentPreset("sky",     "冰晶天藍", "#7DD3FC", "#38BDF8", "#3B82F6")
+        new ButtonAccentPreset("monochrome", "純白反白", "#FAFAFA", "#D4D4D8", "#0A0A0A"),
+        new ButtonAccentPreset("silver",     "銀灰鉛字", "#E4E4E7", "#D4D4D8", "#0A0A0A"),
+        new ButtonAccentPreset("ivory",      "象牙紙白", "#F5F5F0", "#E2E2DC", "#0A0A0A"),
+        new ButtonAccentPreset("platinum",   "冷白鉑金", "#F1F5F9", "#CBD5E1", "#0A0A0A")
     };
 
     public static void ApplyTheme(AppSettings settings)
@@ -49,159 +46,71 @@ public static class ThemeManager
         if (Application.Current is null) return;
         var res = Application.Current.Resources;
 
-        // 1. Resolve Base Theme Tone
-        Color bgTopLeft, bgMid, bgBottomRight, panelColor, cardTop, cardBottom;
+        // 1. Resolve Flat Solid Base Surfaces (no gradients, no glass alpha)
+        Color bgPrimary, surfaceSecondary, surfaceSelected;
         if (settings.ThemeToneId == CustomId && TryParseHexColor(settings.CustomBaseHex, out var baseCol))
         {
-            bgTopLeft = ScaleBrightness(baseCol, 0.72);
-            bgMid = baseCol;
-            bgBottomRight = ScaleBrightness(baseCol, 0.85);
-            panelColor = WithAlpha(ScaleBrightness(baseCol, 1.32), 0xD8);
-            cardTop = WithAlpha(ScaleBrightness(baseCol, 1.85), 0xDF);
-            cardBottom = WithAlpha(ScaleBrightness(baseCol, 1.42), 0xD4);
+            bgPrimary = Color.FromRgb(baseCol.R, baseCol.G, baseCol.B);
+            surfaceSecondary = OffsetLuminance(bgPrimary, 9);
+            surfaceSelected = OffsetLuminance(bgPrimary, 23);
         }
         else
         {
             var tone = TonePresets.FirstOrDefault(p => p.Id == settings.ThemeToneId) ?? TonePresets[0];
-            bgTopLeft = ParseOrDefault(tone.BgTopLeftHex, Color.FromRgb(0x08, 0x0A, 0x10));
-            bgMid = ParseOrDefault(tone.BgMidHex, Color.FromRgb(0x0C, 0x11, 0x20));
-            bgBottomRight = ParseOrDefault(tone.BgBottomRightHex, Color.FromRgb(0x09, 0x0C, 0x16));
-            panelColor = ParseOrDefault(tone.PanelHex, Color.FromArgb(0xD8, 0x12, 0x16, 0x22));
-            cardTop = ParseOrDefault(tone.CardTopHex, Color.FromArgb(0xDF, 0x1E, 0x25, 0x3B));
-            cardBottom = ParseOrDefault(tone.CardBottomHex, Color.FromArgb(0xD4, 0x15, 0x1B, 0x2C));
+            bgPrimary = ParseOrDefault(tone.PrimaryBgHex, Color.FromRgb(0x0A, 0x0A, 0x0A));
+            surfaceSecondary = ParseOrDefault(tone.SecondarySurfaceHex, Color.FromRgb(0x12, 0x12, 0x16));
+            surfaceSelected = ParseOrDefault(tone.SelectedRowHex, Color.FromRgb(0x20, 0x20, 0x28));
         }
 
-        // 2. Resolve Button & Accent Colors
-        Color accentStart, accentMid, accentEnd;
-        if (settings.ButtonAccentId == CustomId)
+        // 2. Resolve Flat High-Contrast Primary CTA Colors
+        Color ctaFill, ctaHover, ctaFg;
+        if (settings.ButtonAccentId == CustomId && TryParseHexColor(settings.CustomButtonStartHex, out var customCta))
         {
-            accentStart = ParseOrDefault(settings.CustomButtonStartHex, Color.FromRgb(0x38, 0xBD, 0xF8));
-            accentEnd = ParseOrDefault(settings.CustomButtonEndHex, Color.FromRgb(0x8B, 0x5C, 0xF6));
-            accentMid = Blend(accentStart, accentEnd, 0.5);
+            ctaFill = Color.FromRgb(customCta.R, customCta.G, customCta.B);
+            double luma = 0.2126 * ctaFill.R + 0.7152 * ctaFill.G + 0.0722 * ctaFill.B;
+            ctaFg = luma >= 140 ? Color.FromRgb(0x0A, 0x0A, 0x0A) : Color.FromRgb(0xFA, 0xFA, 0xFA);
+            ctaHover = luma >= 140 ? Blend(ctaFill, Color.FromRgb(0x0A, 0x0A, 0x0A), 0.16) : Blend(ctaFill, Colors.White, 0.16);
         }
         else
         {
             var accent = AccentPresets.FirstOrDefault(p => p.Id == settings.ButtonAccentId) ?? AccentPresets[0];
-            accentStart = ParseOrDefault(accent.StartHex, Color.FromRgb(0x38, 0xBD, 0xF8));
-            accentMid = ParseOrDefault(accent.MidHex, Color.FromRgb(0x63, 0x66, 0xF1));
-            accentEnd = ParseOrDefault(accent.EndHex, Color.FromRgb(0x8B, 0x5C, 0xF6));
+            ctaFill = ParseOrDefault(accent.PrimaryFillHex, Color.FromRgb(0xFA, 0xFA, 0xFA));
+            ctaHover = ParseOrDefault(accent.PrimaryHoverHex, Color.FromRgb(0xD4, 0xD4, 0xD8));
+            ctaFg = ParseOrDefault(accent.PrimaryForegroundHex, Color.FromRgb(0x0A, 0x0A, 0x0A));
         }
 
-        // Replace full Brush / Effect objects so DynamicResource listeners update instantaneously.
-        var windowBg = new LinearGradientBrush
-        {
-            StartPoint = new Point(0, 0),
-            EndPoint = new Point(1, 1),
-            GradientStops =
-            {
-                new GradientStop(bgTopLeft, 0.0),
-                new GradientStop(bgMid, 0.52),
-                new GradientStop(bgBottomRight, 1.0)
-            }
-        };
-        windowBg.Freeze();
-        res["WindowBackgroundBrush"] = windowBg;
+        var bgBrush = FreezeBrush(bgPrimary);
+        var surfaceBrush = FreezeBrush(surfaceSecondary);
+        var selectedBrush = FreezeBrush(surfaceSelected);
+        var ctaFillBrush = FreezeBrush(ctaFill);
+        var ctaHoverBrush = FreezeBrush(ctaHover);
+        var ctaFgBrush = FreezeBrush(ctaFg);
 
-        var glowTopLeft = new RadialGradientBrush
-        {
-            Center = new Point(0.1, 0.0),
-            RadiusX = 0.65,
-            RadiusY = 0.55,
-            GradientStops =
-            {
-                new GradientStop(WithAlpha(accentStart, 0x22), 0.0),
-                new GradientStop(WithAlpha(bgTopLeft, 0x00), 1.0)
-            }
-        };
-        glowTopLeft.Freeze();
-        res["AmbientGlowTopLeft"] = glowTopLeft;
+        res["WindowBackgroundBrush"] = bgBrush;
+        res["BgObsidianBrush"] = bgBrush;
+        res["BgPrimaryBrush"] = bgBrush;
 
-        var glowBottomRight = new RadialGradientBrush
-        {
-            Center = new Point(0.92, 0.95),
-            RadiusX = 0.55,
-            RadiusY = 0.55,
-            GradientStops =
-            {
-                new GradientStop(WithAlpha(accentEnd, 0x22), 0.0),
-                new GradientStop(WithAlpha(bgTopLeft, 0x00), 1.0)
-            }
-        };
-        glowBottomRight.Freeze();
-        res["AmbientGlowBottomRight"] = glowBottomRight;
+        res["AmbientGlowTopLeft"] = Brushes.Transparent;
+        res["AmbientGlowBottomRight"] = Brushes.Transparent;
 
-        res["BgObsidianBrush"] = FreezeBrush(bgTopLeft);
-        res["GlassPanelBrush"] = FreezeBrush(panelColor);
-        res["GlassPanelElevatedBrush"] = FreezeBrush(WithAlpha(ScaleBrightness(panelColor, 1.18), 0xE6));
-        res["GlassCardBrush"] = FreezeBrush(cardTop);
-        res["GlassCardHoverBrush"] = FreezeBrush(WithAlpha(ScaleBrightness(cardTop, 1.18), 0xE0));
+        res["SurfaceSecondaryBrush"] = surfaceBrush;
+        res["GlassPanelBrush"] = surfaceBrush;
+        res["GlassPanelElevatedBrush"] = surfaceBrush;
+        res["GlassCardBrush"] = surfaceBrush;
+        res["CardSurfaceBrush"] = surfaceBrush;
 
-        var cardSurface = new LinearGradientBrush
-        {
-            StartPoint = new Point(0, 0),
-            EndPoint = new Point(0, 1),
-            GradientStops =
-            {
-                new GradientStop(cardTop, 0.0),
-                new GradientStop(cardBottom, 1.0)
-            }
-        };
-        cardSurface.Freeze();
-        res["CardSurfaceBrush"] = cardSurface;
+        res["SurfaceSelectedBrush"] = selectedBrush;
+        res["GlassCardHoverBrush"] = selectedBrush;
 
-        var primaryGrad = new LinearGradientBrush
-        {
-            StartPoint = new Point(0, 0),
-            EndPoint = new Point(1, 1),
-            GradientStops =
-            {
-                new GradientStop(accentStart, 0.0),
-                new GradientStop(accentMid, 0.55),
-                new GradientStop(accentEnd, 1.0)
-            }
-        };
-        primaryGrad.Freeze();
-        res["PrimaryGradientBrush"] = primaryGrad;
+        res["PrimaryCtaBgBrush"] = ctaFillBrush;
+        res["PrimaryCtaFgBrush"] = ctaFgBrush;
+        res["PrimaryGradientBrush"] = ctaFillBrush;
+        res["PrimaryGradientHoverBrush"] = ctaHoverBrush;
+        res["SliderActiveFillBrush"] = ctaFillBrush;
 
-        var primaryHover = new LinearGradientBrush
-        {
-            StartPoint = new Point(0, 0),
-            EndPoint = new Point(1, 1),
-            GradientStops =
-            {
-                new GradientStop(Blend(accentStart, Colors.White, 0.22), 0.0),
-                new GradientStop(Blend(accentMid, Colors.White, 0.22), 0.55),
-                new GradientStop(Blend(accentEnd, Colors.White, 0.22), 1.0)
-            }
-        };
-        primaryHover.Freeze();
-        res["PrimaryGradientHoverBrush"] = primaryHover;
-
-        var sliderFill = new LinearGradientBrush
-        {
-            StartPoint = new Point(0, 0.5),
-            EndPoint = new Point(1, 0.5),
-            GradientStops =
-            {
-                new GradientStop(accentStart, 0.0),
-                new GradientStop(accentMid, 1.0)
-            }
-        };
-        sliderFill.Freeze();
-        res["SliderActiveFillBrush"] = sliderFill;
-
-        res["AccentCyanBrush"] = FreezeBrush(accentStart);
-        res["AccentVioletBrush"] = FreezeBrush(accentEnd);
-
-        var glowEffect = new DropShadowEffect
-        {
-            Color = accentStart,
-            BlurRadius = 16,
-            ShadowDepth = 0,
-            Opacity = 0.38
-        };
-        glowEffect.Freeze();
-        res["AccentGlow"] = glowEffect;
+        res["AccentCyanBrush"] = ctaFillBrush;
+        res["AccentVioletBrush"] = FreezeBrush(Color.FromRgb(0xD4, 0xD4, 0xD8));
+        res["AccentGlow"] = null;
     }
 
     public static bool TryParseHexColor(string? hex, out Color color)
@@ -244,14 +153,12 @@ public static class ThemeManager
         return brush;
     }
 
-    private static Color WithAlpha(Color c, byte alpha) => Color.FromArgb(alpha, c.R, c.G, c.B);
-
-    private static Color ScaleBrightness(Color c, double factor)
+    private static Color OffsetLuminance(Color c, int delta)
     {
-        byte r = (byte)Math.Clamp(Math.Round(c.R * factor), 0, 255);
-        byte g = (byte)Math.Clamp(Math.Round(c.G * factor), 0, 255);
-        byte b = (byte)Math.Clamp(Math.Round(c.B * factor), 0, 255);
-        return Color.FromArgb(c.A, r, g, b);
+        byte r = (byte)Math.Clamp(c.R + delta, 0, 255);
+        byte g = (byte)Math.Clamp(c.G + delta, 0, 255);
+        byte b = (byte)Math.Clamp(c.B + Math.Min(255, delta + 2), 0, 255);
+        return Color.FromRgb(r, g, b);
     }
 
     private static Color Blend(Color a, Color b, double t)

@@ -24,8 +24,8 @@ public sealed class CategoryBadgeBrushConverter : IValueConverter
     {
         bool isBuiltIn = value is bool b && b;
         return isBuiltIn
-            ? Application.Current.FindResource("AccentCyanBrush")
-            : Application.Current.FindResource("AccentVioletBrush");
+            ? Application.Current.FindResource("TextPrimaryBrush")
+            : Application.Current.FindResource("TextSecondaryBrush");
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

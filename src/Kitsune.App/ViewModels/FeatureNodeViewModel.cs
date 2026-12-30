@@ -18,7 +18,7 @@ public sealed class FeatureNodeViewModel : ObservableObject
     public string FileName => _definition.FileName;
     public string Description => _definition.Metadata.Description;
     public bool IsBuiltIn => _definition.Category == FeatureCategory.BuiltIn;
-    public string CategoryBadge => IsBuiltIn ? "內建" : "自定義";
+    public string CategoryBadge => IsBuiltIn ? "BUILT-IN · 內建" : "CUSTOM · 自定義";
 
     public int StepIndex
     {

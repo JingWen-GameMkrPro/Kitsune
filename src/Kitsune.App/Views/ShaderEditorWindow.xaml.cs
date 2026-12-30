@@ -28,7 +28,7 @@ public partial class ShaderEditorWindow : Window
     public ShaderEditorWindow(FeatureRepository repository, FeatureDefinition definition)
     {
         InitializeComponent();
-        WindowBackdropHelper.ApplyDarkGlassFrame(this);
+        WindowBackdropHelper.ApplyDarkGlassFrame(this, isDialog: true);
         _repository = repository;
         _definition = definition;
         _mode = EditorMode.Feature;
@@ -50,7 +50,7 @@ public partial class ShaderEditorWindow : Window
     public ShaderEditorWindow(FeatureRepository repository)
     {
         InitializeComponent();
-        WindowBackdropHelper.ApplyDarkGlassFrame(this);
+        WindowBackdropHelper.ApplyDarkGlassFrame(this, isDialog: true);
         _repository = repository;
         _mode = EditorMode.Template;
         _targetFilePath = repository.TemplateFilePath;
@@ -72,7 +72,7 @@ public partial class ShaderEditorWindow : Window
     private ShaderEditorWindow(FeatureRepository repository, string commonLibraryFilePath, bool isCommonLibrary)
     {
         InitializeComponent();
-        WindowBackdropHelper.ApplyDarkGlassFrame(this);
+        WindowBackdropHelper.ApplyDarkGlassFrame(this, isDialog: true);
         _repository = repository;
         _mode = EditorMode.CommonLibrary;
         _targetFilePath = commonLibraryFilePath;
@@ -263,18 +263,20 @@ public partial class ShaderEditorWindow : Window
         }
         else
         {
-            DiagnosticBorder.Background = new SolidColorBrush(Color.FromArgb(0x28, 0xFB, 0x71, 0x85));
-            DiagnosticBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(0x70, 0xFB, 0x71, 0x85));
-            DiagnosticText.Foreground = (Brush)FindResource("AccentDangerBrush");
+            DiagnosticBorder.Background = (Brush)FindResource("BgPrimaryBrush");
+            DiagnosticBorder.BorderBrush = (Brush)FindResource("TextPrimaryBrush");
+            DiagnosticStatusBadge.Content = "COMPILE ERROR · 編譯錯誤";
+            DiagnosticText.Foreground = (Brush)FindResource("TextPrimaryBrush");
             DiagnosticText.Text = $"✕ {error}";
         }
     }
 
     private void ShowSuccessDiagnostic(string message)
     {
-        DiagnosticBorder.Background = new SolidColorBrush(Color.FromArgb(0x28, 0x34, 0xD3, 0x99));
-        DiagnosticBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(0x66, 0x34, 0xD3, 0x99));
-        DiagnosticText.Foreground = (Brush)FindResource("AccentEmeraldBrush");
+        DiagnosticBorder.Background = (Brush)FindResource("GlassPanelBrush");
+        DiagnosticBorder.BorderBrush = (Brush)FindResource("BorderFloatingBrush");
+        DiagnosticStatusBadge.Content = "READY · 驗證通過";
+        DiagnosticText.Foreground = (Brush)FindResource("TextSecondaryBrush");
         DiagnosticText.Text = message;
     }
 

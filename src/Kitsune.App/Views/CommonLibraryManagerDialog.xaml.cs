@@ -15,7 +15,7 @@ public partial class CommonLibraryManagerDialog : Window
     public CommonLibraryManagerDialog(FeatureRepository repository)
     {
         InitializeComponent();
-        WindowBackdropHelper.ApplyDarkGlassFrame(this);
+        WindowBackdropHelper.ApplyDarkGlassFrame(this, isDialog: true);
         _repository = repository;
 
         _repository.CommonLibraryChanged += OnCommonLibraryChanged;
@@ -103,6 +103,7 @@ public partial class CommonLibraryManagerDialog : Window
         public string FunctionsSummary { get; }
         public string? CompileError { get; }
         public bool HasError => !string.IsNullOrWhiteSpace(CompileError);
+        public string StatusLabel => HasError ? "COMPILE ERROR" : "ACTIVE · 已注入";
 
         public CommonLibraryItemView(CommonLibraryFile lib)
         {

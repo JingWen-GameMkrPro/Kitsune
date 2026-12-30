@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Shapes;
 using Kitsune.App.Helpers;
 using Kitsune.App.Services;
 
@@ -14,7 +15,7 @@ public partial class ThemeSettingsWindow : Window
     public ThemeSettingsWindow(AppSettings settings)
     {
         InitializeComponent();
-        WindowBackdropHelper.ApplyDarkGlassFrame(this);
+        WindowBackdropHelper.ApplyDarkGlassFrame(this, isDialog: true);
         _settings = settings;
 
         BuildPresetButtons();
@@ -26,7 +27,7 @@ public partial class ThemeSettingsWindow : Window
         TonePresetsPanel.Children.Clear();
         foreach (var preset in ThemeManager.TonePresets)
         {
-            var swatchColor = ThemeManager.TryParseHexColor(preset.BgMidHex, out var c) ? c : Colors.Black;
+            var swatchColor = ThemeManager.TryParseHexColor(preset.PrimaryBgHex, out var c) ? c : Colors.Black;
             var btn = CreatePresetChip(
                 preset.Id,
                 preset.Name,
@@ -34,7 +35,7 @@ public partial class ThemeSettingsWindow : Window
                 () =>
                 {
                     _settings.ThemeToneId = preset.Id;
-                    _settings.CustomBaseHex = preset.BgMidHex;
+                    _settings.CustomBaseHex = preset.PrimaryBgHex;
                     ApplyAndPersist(refreshControls: true);
                 });
             TonePresetsPanel.Children.Add(btn);
@@ -43,18 +44,16 @@ public partial class ThemeSettingsWindow : Window
         AccentPresetsPanel.Children.Clear();
         foreach (var preset in ThemeManager.AccentPresets)
         {
-            var startCol = ThemeManager.TryParseHexColor(preset.StartHex, out var sc) ? sc : Colors.Cyan;
-            var endCol = ThemeManager.TryParseHexColor(preset.EndHex, out var ec) ? ec : Colors.Violet;
-            var grad = new LinearGradientBrush(startCol, endCol, new Point(0, 0), new Point(1, 1));
+            var fillCol = ThemeManager.TryParseHexColor(preset.PrimaryFillHex, out var sc) ? sc : Colors.White;
             var btn = CreatePresetChip(
                 preset.Id,
                 preset.Name,
-                grad,
+                new SolidColorBrush(fillCol),
                 () =>
                 {
                     _settings.ButtonAccentId = preset.Id;
-                    _settings.CustomButtonStartHex = preset.StartHex;
-                    _settings.CustomButtonEndHex = preset.EndHex;
+                    _settings.CustomButtonStartHex = preset.PrimaryFillHex;
+                    _settings.CustomButtonEndHex = preset.PrimaryFillHex;
                     ApplyAndPersist(refreshControls: true);
                 });
             AccentPresetsPanel.Children.Add(btn);
@@ -63,14 +62,22 @@ public partial class ThemeSettingsWindow : Window
 
     private Button CreatePresetChip(string presetId, string label, Brush swatch, Action onClick)
     {
+        var activeBar = new Rectangle
+        {
+            Width = 3,
+            Fill = Brushes.Transparent,
+            Margin = new Thickness(0, 0, 8, 0)
+        };
+
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
+        panel.Children.Add(activeBar);
         panel.Children.Add(new Border
         {
-            Width = 16,
-            Height = 16,
-            CornerRadius = new CornerRadius(5),
+            Width = 14,
+            Height = 14,
+            CornerRadius = new CornerRadius(0),
             Background = swatch,
-            BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, 0xFF, 0xFF, 0xFF)),
+            BorderBrush = (Brush)FindResource("BorderFloatingBrush"),
             BorderThickness = new Thickness(1),
             Margin = new Thickness(0, 0, 7, 0),
             VerticalAlignment = VerticalAlignment.Center
@@ -88,7 +95,7 @@ public partial class ThemeSettingsWindow : Window
             Content = panel,
             Tag = presetId,
             Margin = new Thickness(0, 0, 7, 7),
-            Padding = new Thickness(10, 6, 10, 6)
+            Padding = new Thickness(0, 6, 10, 6)
         };
         btn.Click += (_, _) => onClick();
         return btn;
@@ -101,9 +108,9 @@ public partial class ThemeSettingsWindow : Window
         {
             if (ThemeManager.TryParseHexColor(_settings.CustomBaseHex, out var baseCol))
             {
-                BaseRSlider.Value = Math.Min(baseCol.R, (byte)90);
-                BaseGSlider.Value = Math.Min(baseCol.G, (byte)90);
-                BaseBSlider.Value = Math.Min(baseCol.B, (byte)90);
+                BaseRSlider.Value = Math.Min(baseCol.R, (byte)64);
+                BaseGSlider.Value = Math.Min(baseCol.G, (byte)64);
+                BaseBSlider.Value = Math.Min(baseCol.B, (byte)64);
                 CustomBaseHexBox.Text = ThemeManager.ColorToHex(baseCol);
                 BaseSwatch.Background = new SolidColorBrush(baseCol);
             }
@@ -117,15 +124,6 @@ public partial class ThemeSettingsWindow : Window
                 StartSwatch.Background = new SolidColorBrush(startCol);
             }
 
-            if (ThemeManager.TryParseHexColor(_settings.CustomButtonEndHex, out var endCol))
-            {
-                EndRSlider.Value = endCol.R;
-                EndGSlider.Value = endCol.G;
-                EndBSlider.Value = endCol.B;
-                CustomEndHexBox.Text = ThemeManager.ColorToHex(endCol);
-                EndSwatch.Background = new SolidColorBrush(endCol);
-            }
-
             HighlightActivePresetChips();
         }
         finally
@@ -136,21 +134,32 @@ public partial class ThemeSettingsWindow : Window
 
     private void HighlightActivePresetChips()
     {
-        var activeBorder = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF));
-        var normalBorder = new SolidColorBrush(Color.FromArgb(0x2A, 0xFF, 0xFF, 0xFF));
+        var activeBorder = (Brush)FindResource("TextPrimaryBrush");
+        var normalBorder = (Brush)FindResource("BorderStandardBrush");
+        var selectedBg = (Brush)FindResource("SurfaceSelectedBrush");
+        var normalBg = (Brush)FindResource("GlassPanelBrush");
 
-        foreach (var child in TonePresetsPanel.Children.OfType<Button>())
-        {
-            bool active = string.Equals(child.Tag as string, _settings.ThemeToneId, StringComparison.Ordinal);
-            child.BorderBrush = active ? activeBorder : normalBorder;
-            child.BorderThickness = active ? new Thickness(1.5) : new Thickness(1);
-        }
+        UpdateChipGroup(TonePresetsPanel, _settings.ThemeToneId, activeBorder, normalBorder, selectedBg, normalBg);
+        UpdateChipGroup(AccentPresetsPanel, _settings.ButtonAccentId, activeBorder, normalBorder, selectedBg, normalBg);
+    }
 
-        foreach (var child in AccentPresetsPanel.Children.OfType<Button>())
+    private static void UpdateChipGroup(
+        Panel container,
+        string activeId,
+        Brush activeBorder,
+        Brush normalBorder,
+        Brush selectedBg,
+        Brush normalBg)
+    {
+        foreach (var child in container.Children.OfType<Button>())
         {
-            bool active = string.Equals(child.Tag as string, _settings.ButtonAccentId, StringComparison.Ordinal);
+            bool active = string.Equals(child.Tag as string, activeId, StringComparison.Ordinal);
             child.BorderBrush = active ? activeBorder : normalBorder;
-            child.BorderThickness = active ? new Thickness(1.5) : new Thickness(1);
+            child.Background = active ? selectedBg : normalBg;
+            if (child.Content is StackPanel { Children.Count: > 0 } sp && sp.Children[0] is Rectangle bar)
+            {
+                bar.Fill = active ? activeBorder : Brushes.Transparent;
+            }
         }
     }
 
@@ -169,15 +178,7 @@ public partial class ThemeSettingsWindow : Window
         var c = Color.FromRgb((byte)StartRSlider.Value, (byte)StartGSlider.Value, (byte)StartBSlider.Value);
         _settings.ButtonAccentId = ThemeManager.CustomId;
         _settings.CustomButtonStartHex = ThemeManager.ColorToHex(c);
-        ApplyAndPersist(refreshControls: true);
-    }
-
-    private void OnEndRgbChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-    {
-        if (_suppressEvents) return;
-        var c = Color.FromRgb((byte)EndRSlider.Value, (byte)EndGSlider.Value, (byte)EndBSlider.Value);
-        _settings.ButtonAccentId = ThemeManager.CustomId;
-        _settings.CustomButtonEndHex = ThemeManager.ColorToHex(c);
+        _settings.CustomButtonEndHex = _settings.CustomButtonStartHex;
         ApplyAndPersist(refreshControls: true);
     }
 
@@ -194,28 +195,20 @@ public partial class ThemeSettingsWindow : Window
             {
                 _settings.ThemeToneId = ThemeManager.CustomId;
                 _settings.CustomBaseHex = ThemeManager.ColorToHex(col);
-                BaseRSlider.Value = Math.Min(col.R, (byte)90);
-                BaseGSlider.Value = Math.Min(col.G, (byte)90);
-                BaseBSlider.Value = Math.Min(col.B, (byte)90);
+                BaseRSlider.Value = Math.Min(col.R, (byte)64);
+                BaseGSlider.Value = Math.Min(col.G, (byte)64);
+                BaseBSlider.Value = Math.Min(col.B, (byte)64);
                 BaseSwatch.Background = new SolidColorBrush(col);
             }
             else if (box == CustomStartHexBox)
             {
                 _settings.ButtonAccentId = ThemeManager.CustomId;
                 _settings.CustomButtonStartHex = ThemeManager.ColorToHex(col);
+                _settings.CustomButtonEndHex = _settings.CustomButtonStartHex;
                 StartRSlider.Value = col.R;
                 StartGSlider.Value = col.G;
                 StartBSlider.Value = col.B;
                 StartSwatch.Background = new SolidColorBrush(col);
-            }
-            else if (box == CustomEndHexBox)
-            {
-                _settings.ButtonAccentId = ThemeManager.CustomId;
-                _settings.CustomButtonEndHex = ThemeManager.ColorToHex(col);
-                EndRSlider.Value = col.R;
-                EndGSlider.Value = col.G;
-                EndBSlider.Value = col.B;
-                EndSwatch.Background = new SolidColorBrush(col);
             }
 
             ThemeManager.ApplyTheme(_settings);
@@ -230,11 +223,11 @@ public partial class ThemeSettingsWindow : Window
 
     private void OnResetDefaultClick(object sender, RoutedEventArgs e)
     {
-        _settings.ThemeToneId = "obsidian";
-        _settings.CustomBaseHex = "#0C1120";
-        _settings.ButtonAccentId = "aurora";
-        _settings.CustomButtonStartHex = "#38BDF8";
-        _settings.CustomButtonEndHex = "#8B5CF6";
+        _settings.ThemeToneId = "swiss";
+        _settings.CustomBaseHex = "#0A0A0A";
+        _settings.ButtonAccentId = "monochrome";
+        _settings.CustomButtonStartHex = "#FAFAFA";
+        _settings.CustomButtonEndHex = "#FAFAFA";
         ApplyAndPersist(refreshControls: true);
     }
 

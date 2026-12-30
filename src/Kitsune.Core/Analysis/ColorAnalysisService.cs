@@ -242,14 +242,14 @@ public static class ColorAnalysisService
                     for (int dy = 0; dy < barH; dy++)
                     {
                         int y = height - 1 - dy;
-                        double grad = 0.72 + 0.28 * ((double)dy / Math.Max(1, barH));
-                        byte v = (byte)Math.Clamp(Math.Round(228 * grad), 0, 255);
-                        BlendAdd(bgra, width, x, y, (byte)(v * 0.85), (byte)(v * 0.94), v, 0.86);
+                        double grad = 0.74 + 0.26 * ((double)dy / Math.Max(1, barH));
+                        byte v = (byte)Math.Clamp(Math.Round(212 * grad), 0, 255);
+                        BlendAdd(bgra, width, x, y, v, v, v, 0.88);
                     }
                     if (barH > 0)
                     {
                         int capY = Math.Max(0, height - 1 - barH);
-                        BlendAdd(bgra, width, x, capY, 180, 232, 255, 0.95);
+                        BlendAdd(bgra, width, x, capY, 250, 250, 250, 0.98);
                     }
                 }
                 break;
@@ -337,10 +337,8 @@ public static class ColorAnalysisService
                 if (c <= 0) continue;
 
                 double intensity = Math.Min(1.0, Math.Pow(c / norm, 0.48));
-                byte r = (byte)Math.Clamp(Math.Round(70 + 185 * intensity), 0, 255);
-                byte g = (byte)Math.Clamp(Math.Round(185 + 70 * intensity), 0, 255);
-                byte b = (byte)Math.Clamp(Math.Round(235 + 20 * intensity), 0, 255);
-                BlendAdd(bgra, width, x, y, r, g, b, 0.25 + 0.75 * intensity);
+                byte v = (byte)Math.Clamp(Math.Round(150 + 100 * intensity), 0, 255);
+                BlendAdd(bgra, width, x, y, v, v, v, 0.26 + 0.74 * intensity);
             }
         }
 
@@ -402,9 +400,9 @@ public static class ColorAnalysisService
         var bgra = new byte[size * size * 4];
         for (int i = 0; i < bgra.Length; i += 4)
         {
-            bgra[i + 0] = 0x16;
-            bgra[i + 1] = 0x10;
-            bgra[i + 2] = 0x0C;
+            bgra[i + 0] = 0x0A;
+            bgra[i + 1] = 0x0A;
+            bgra[i + 2] = 0x0A;
             bgra[i + 3] = 0xFF;
         }
 
@@ -421,11 +419,11 @@ public static class ColorAnalysisService
 
                 if (Math.Abs(dist - radius) < 0.85 || Math.Abs(dist - radius * 0.5) < 0.7)
                 {
-                    BlendAdd(bgra, size, x, y, 148, 163, 184, 0.28);
+                    BlendAdd(bgra, size, x, y, 161, 161, 170, 0.28);
                 }
                 else if (dist < radius && (Math.Abs(dx) < 0.6 || Math.Abs(dy) < 0.6))
                 {
-                    BlendAdd(bgra, size, x, y, 148, 163, 184, 0.16);
+                    BlendAdd(bgra, size, x, y, 113, 113, 122, 0.22);
                 }
             }
         }
@@ -513,9 +511,9 @@ public static class ColorAnalysisService
     {
         for (int i = 0; i < bgra.Length; i += 4)
         {
-            bgra[i + 0] = 0x16;
-            bgra[i + 1] = 0x10;
-            bgra[i + 2] = 0x0C;
+            bgra[i + 0] = 0x0A;
+            bgra[i + 1] = 0x0A;
+            bgra[i + 2] = 0x0A;
             bgra[i + 3] = 0xFF;
         }
 
@@ -524,7 +522,7 @@ public static class ColorAnalysisService
             int y = height * i / (horizontalLines + 1);
             for (int x = 0; x < width; x++)
             {
-                BlendAdd(bgra, width, x, y, 148, 163, 184, 0.14);
+                BlendAdd(bgra, width, x, y, 113, 113, 122, 0.20);
             }
         }
 
@@ -533,7 +531,7 @@ public static class ColorAnalysisService
             int x = width * i / (verticalLines + 1);
             for (int y = 0; y < height; y++)
             {
-                BlendAdd(bgra, width, x, y, 148, 163, 184, 0.14);
+                BlendAdd(bgra, width, x, y, 113, 113, 122, 0.20);
             }
         }
     }
