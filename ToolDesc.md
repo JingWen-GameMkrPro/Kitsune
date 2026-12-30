@@ -41,6 +41,7 @@
 * **技術建議權限**：文件中所提及的實現方式若非最佳解，或業界有更推薦、更標準的專業做法（含框架選擇、Shader 編譯方式、UI 效能優化等），**請務必主動提出並說明理由**，不需盲目照單全收。
 * 該專案由 git 版本管理，每個對話變更為一個 commit
 * 每次功能更新與修正皆自動遞增版本編號（單一來源：[Directory.Build.props](Directory.Build.props)）
+* **Notion 開發紀錄同步（必做）**：每次專案變更完成後，皆須同步更新 Notion 專案頁面（[【Proj.】ColorGrade](https://app.notion.com/p/446b9e0d4f1180558804fe119f67625e)，Page ID：`446b9e0d4f1180558804fe119f67625e`），完整記錄該次變更的**變更內容**、**設計思路**與**注意重點**。
 
 ## 5. 已確認技術架構與實作規範（v0.1.0）
 * **應用程式架構**：`.NET 8 (C# WPF)` 純 Windows 原生桌面執行檔（`ColorGrade.exe`），方案分為 `ColorGrade.Core`（渲染引擎與服務）、`ColorGrade.App`（WPF GUI）、`ColorGrade.Core.Tests`（單元與 GPU 整合測試）。

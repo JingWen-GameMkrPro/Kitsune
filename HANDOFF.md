@@ -20,9 +20,10 @@
 
 ## 2. 已定案架構與 AI 協作規範（請新筆電 Antigravity 務必遵守）
 
-1. **版本管理**：
+1. **版本管理與文件同步**：
    * 每次功能更新或修正皆自動遞增 `Directory.Build.props` 內的 `<Version>`（各 `.csproj` 不重複寫 `<Version>`）。
    * 每個對話變更整理為**一個 Git commit**。
+   * 每次變更皆須同步更新 Notion 開發紀錄頁面（[【Proj.】ColorGrade](https://app.notion.com/p/446b9e0d4f1180558804fe119f67625e)），包含**變更內容**、**設計思路**與**注意重點**。
 2. **HLSL 介面原則（重要）**：
    * **絕不自動改寫使用者的 `Process(float2 uv)` 程式碼**。
    * 卡片切換輸入來源（`上一層` ↔ `原始圖`）時，僅更新 `@feature` JSON 區塊內的 `"inputSource": "previous" | "original"`。
